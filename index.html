@@ -12,7 +12,7 @@
   <link rel="icon" type="image/png" href="Alza.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #000000;
@@ -23,6 +23,7 @@
       --text-muted: #8a8a8a;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --font-main: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
     }
 
     * {
@@ -35,7 +36,7 @@
     html, body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: var(--font-main);
       font-size: 15px;
       line-height: 1.4;
       overscroll-behavior-y: none;
@@ -77,9 +78,10 @@
     }
 
     .brand-title {
+      font-family: var(--font-main);
       font-weight: 700;
-      font-size: 16px;
-      letter-spacing: 0.08em;
+      font-size: 17px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
@@ -129,9 +131,10 @@
       border: none;
       border-right: 1px solid var(--border);
       color: var(--text-muted);
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-main);
       font-size: 12px;
-      font-weight: 600;
+      font-weight: 700;
+      letter-spacing: 0.04em;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -180,9 +183,11 @@
       background: #000000;
       color: var(--text-muted);
       border: 1px solid var(--border);
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 11px;
+      font-family: var(--font-main);
+      font-size: 12px;
+      font-weight: 600;
       text-transform: uppercase;
+      letter-spacing: 0.03em;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -208,9 +213,10 @@
     }
 
     .day-title {
-      font-size: 20px;
+      font-family: var(--font-main);
+      font-size: 22px;
       font-weight: 700;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
     .day-subtitle {
@@ -229,15 +235,17 @@
     }
 
     .rest-card h3 {
-      font-size: 16px;
+      font-family: var(--font-main);
+      font-size: 17px;
+      font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       margin-bottom: 8px;
     }
 
     .rest-card p {
       color: var(--text-muted);
-      font-size: 13px;
+      font-size: 14px;
     }
 
     /* Exercise / Session Card */
@@ -284,16 +292,18 @@
     }
 
     .card-title {
-      font-size: 16px;
-      font-weight: 600;
-      line-height: 1.3;
+      font-family: var(--font-main);
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.25;
+      letter-spacing: -0.01em;
     }
 
     .card-scheme {
       font-family: 'JetBrains Mono', monospace;
       font-size: 12px;
       color: var(--text-muted);
-      margin-top: 3px;
+      margin-top: 4px;
     }
 
     .check-btn {
@@ -405,9 +415,10 @@
     }
 
     .notes-text {
-      font-size: 13px;
+      font-family: var(--font-main);
+      font-size: 13.5px;
       color: #cccccc;
-      margin-top: 8px;
+      margin-top: 10px;
       line-height: 1.45;
     }
 
@@ -462,10 +473,11 @@
       background: #ffffff;
       color: #000000;
       border: 1px solid #ffffff;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-main);
       font-size: 12px;
       font-weight: 700;
       text-transform: uppercase;
+      letter-spacing: 0.04em;
       cursor: pointer;
     }
 
@@ -508,8 +520,8 @@
     }
 
     .modal-title {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 13px;
+      font-family: var(--font-main);
+      font-size: 14px;
       font-weight: 700;
       text-transform: uppercase;
     }
@@ -536,8 +548,8 @@
       transform: translateX(-50%);
       background: #ffffff;
       color: #000000;
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-family: var(--font-main);
+      font-size: 13px;
       font-weight: 700;
       padding: 10px 16px;
       z-index: 80;
@@ -598,7 +610,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v2';
+    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v3';
     const STORAGE_KEY_LOGS = 'alza_hybrid_logs_v2';
     const STORAGE_KEY_PREV = 'alza_hybrid_prev_v2';
 
@@ -625,7 +637,7 @@
             scheme: "4 series · 6-8 reps · Descanso 2m",
             defaultLoad: "10",
             defaultReps: "7, 7, 6, 6",
-            notes: "Añade disco en cinturón. Escápulas deprimidas y barbilla por encima de la barra."
+            notes: "Añade disco en cinturón. Escápulas firmes y barbilla por encima de la barra."
           },
           {
             id: "lun_smith",
@@ -655,7 +667,7 @@
             scheme: "3 series · 10 reps + DROP-SET final",
             defaultLoad: "30",
             defaultDrop: "20 -> 15",
-            notes: "Estiramiento máximo pectoral en excéntrica y contracción de 1 segundo al centro."
+            notes: "Estiramiento máximo del pecho al abrir y apriete de 1 segundo al juntar al centro."
           },
           {
             id: "lun_triceps_alta",
@@ -672,20 +684,20 @@
             type: "gym",
             dropset: false,
             title: "Tirón a la Cara con Polea Alta",
-            scheme: "3 series · 15 reps · Salud escapular",
+            scheme: "3 series · 15 reps · Salud de hombro",
             defaultLoad: "6",
             defaultReps: "15, 15, 15",
-            notes: "Rotación externa al final del recorrido para proteger hombros en banca y natación."
+            notes: "Lleva la cuerda hacia la frente rotando los pulgares hacia atrás."
           },
           {
             id: "lun_nat1",
             type: "swim",
             dropset: false,
-            title: "Natación 1 — Técnica e Hidrodinámica",
-            scheme: "40-45 min · ~1300-1500m (Post-Gym)",
-            defaultLoad: "1400m",
+            title: "Natación 1 — Técnica y Deslizamiento",
+            scheme: "40 min · ~1200-1400m (Post-Gym)",
+            defaultLoad: "1300m",
             defaultReps: "2:55 /100m",
-            notes: "200m calentamiento + 4x50m punto muerto + 4x50m zipper + 4x50m patada lateral + 6x100m crol exhalando todo el aire bajo el agua."
+            notes: "1) 200m suave para soltar. 2) 4x50m esperando adelante: un brazo queda estirado al frente hasta que la otra mano lo toca. 3) 4x50m pulgar al costado: al sacar el brazo del agua, sube el codo y roza tu costado desde la cadera hasta la axila antes de estirar. 4) 6x100m crol normal botando todo el aire por la nariz bajo el agua."
           }
         ]
       },
@@ -701,7 +713,7 @@
             scheme: "10m Movilidad + 18m Pliometría + 7m Flexibilidad",
             defaultLoad: "35 min",
             defaultReps: "Completado",
-            notes: "1) Movilidad (10m): 90/90 cadera, flexores en zancada, dorsiflexión tobillo en pared, dislocaciones hombro. 2) Plio (18m): Pogo Jumps 4x20, Box Jumps 4x5, Saltos Horizontales 4x4, Zancadas Pliométricas 3x6/lado, Balón Medicinal 3x8. 3) Flexibilidad (7m): Isquios con banda, paloma glúteo y extensión torácica."
+            notes: "1) Movilidad (10m): 90/90 cadera, flexores en zancada, tobillo en pared, giros de hombro. 2) Plio (18m): Saltos de tobillo rápidos 4x20, Saltos al cajón 4x5, Saltos largos hacia adelante 4x4, Zancadas con salto 3x6/lado, Lanzamiento balón medicinal 3x8. 3) Flexibilidad (7m): Isquios con banda, glúteo y extensión de espalda."
           },
           {
             id: "mar_run1",
@@ -711,7 +723,7 @@
             scheme: "15m calentamiento + 6x1000m (<3:45-3:50/km) + 10m suave",
             defaultLoad: "10.5 km",
             defaultReps: "3:47 /km",
-            notes: "Recuperación de 90 segundos al trote muy suave entre cada mil. Mantén cadencia alta y braceo compacto."
+            notes: "Recuperación de 90 segundos al trote muy suave entre cada mil. Mantén pasos rápidos y braceo corto."
           }
         ]
       },
@@ -727,7 +739,7 @@
             scheme: "4 series · 5 reps · Aprendizaje técnico",
             defaultLoad: "70",
             defaultReps: "5, 5, 5, 5",
-            notes: "Progresión desde cero rumbo a 180 kg. Barra pegada a las tibias, espalda neutra y empuje con piernas desde el suelo."
+            notes: "Progresión desde cero rumbo a 180 kg. Barra pegada a las tibias, espalda recta y empuje con piernas desde el suelo."
           },
           {
             id: "mie_arnold",
@@ -737,17 +749,17 @@
             scheme: "4 series · 8-10 reps · Descanso 90s",
             defaultLoad: "50",
             defaultReps: "10, 10, 9, 8",
-            notes: "Base actual de 50 kg totales (25 kg por mancuerna). Controla la rotación sin arquear zona lumbar."
+            notes: "Base actual de 50 kg totales (25 kg por mancuerna). Controla el giro sin arquear la espalda baja."
           },
           {
             id: "mie_dom_vol",
             type: "gym",
             dropset: false,
-            title: "Dominadas Estrictas (Volumen Submáximo)",
-            scheme: "4 series · 75% del máximo · Descanso 90s",
+            title: "Dominadas Estrictas (Volumen)",
+            scheme: "4 series · 75% de tu máximo · Descanso 90s",
             defaultLoad: "0",
             defaultReps: "14, 13, 12, 11",
-            notes: "Acumulación de volumen limpio sin llegar al fallo muscular para construir resistencia hacia las 40 seguidas."
+            notes: "Suma repeticiones limpias sin llegar al fallo para construir resistencia rumbo a las 40 seguidas."
           },
           {
             id: "mie_jalon",
@@ -757,17 +769,17 @@
             scheme: "3 series · 12 reps + DROP-SET final",
             defaultLoad: "40",
             defaultDrop: "30 -> 20",
-            notes: "Base actual 40 kg. En la última serie ejecuta dos descargas rápidas de peso manteniendo pecho alto."
+            notes: "Base actual 40 kg. En la última serie ejecuta dos descargas rápidas de peso manteniendo el pecho alto."
           },
           {
             id: "mie_femoral",
             type: "gym",
             dropset: false,
             title: "Flexión de Piernas (Sentado o Tumbado)",
-            scheme: "3 series · 12 reps · Control excéntrico",
+            scheme: "3 series · 12 reps · Control en bajada",
             defaultLoad: "30",
             defaultReps: "12, 12, 12",
-            notes: "Base actual 30 kg. Previene lesiones de isquiotibiales durante las series rápidas de carrera."
+            notes: "Base actual 30 kg. Protege la parte posterior del muslo durante las series rápidas de carrera."
           },
           {
             id: "mie_laterales",
@@ -777,7 +789,7 @@
             scheme: "3 series · 10-12 reps",
             defaultLoad: "25",
             defaultReps: "10, 10, 10",
-            notes: "Base actual 25 kg. Eleva liderando con los codos y frena el descenso 2 segundos."
+            notes: "Base actual 25 kg. Sube guiando con los codos y frena la bajada 2 segundos."
           },
           {
             id: "mie_brazos_polea",
@@ -787,17 +799,17 @@
             scheme: "3 superseries · 12 reps + DROP-SET final",
             defaultLoad: "25 / 10",
             defaultDrop: "18 / 7.5",
-            notes: "Superserie sin descanso entre bíceps (25 kg) y tríceps martillo (10 kg) con drop-set en la tercera vuelta."
+            notes: "Haz bíceps (25 kg) y pasa directo a tríceps (10 kg) sin descanso; en la 3ra vuelta baja peso."
           },
           {
             id: "mie_nat2",
             type: "swim",
             dropset: false,
-            title: "Natación 2 — Intervalos de Ritmo y Umbral",
-            scheme: "45-50 min · ~1700-2000m (Post-Gym)",
-            defaultLoad: "1800m",
+            title: "Natación 2 — Series Cortas y Fuerza de Brazos",
+            scheme: "45 min · ~1600-1800m (Post-Gym)",
+            defaultLoad: "1700m",
             defaultReps: "2:40 /100m",
-            notes: "300m suave + 10x100m ritmo fuerte controlado con 20s descanso + 4x100m con Pull Buoy aislando tracción de dorsal y tríceps."
+            notes: "1) 300m suaves. 2) 10x100m a ritmo fuerte pero sin ahogarte, descansando 20s entre cada una. 3) 4x100m usando el flotador entre las piernas (Pull Buoy) para mover solo los brazos y sentir el empuje."
           }
         ]
       },
@@ -813,17 +825,17 @@
             scheme: "10m Movilidad + 18m Pliometría Unilateral + 7m Flex",
             defaultLoad: "35 min",
             defaultReps: "Completado",
-            notes: "1) Movilidad (10m): Balanceos pierna frontal/lateral, rotaciones torácicas, círculos tobillo y apertura pectoral en marco. 2) Plio (18m): Skater Jumps 4x6/lado, Single-Leg Hops 3x10/pierna, Drop Jumps desde 30cm 4x4, Flexiones Pliométricas 4x6. 3) Flexibilidad (7m): Dorsales en barra, flexores de cadera profundos y sóleo."
+            notes: "1) Movilidad (10m): Balanceos de pierna, giros de tronco, círculos de tobillo y apertura de pecho en pared. 2) Plio (18m): Saltos laterales de patinador 4x6/lado, Saltos a una pierna 3x10/pierna, Caída desde escalón y rebote rápido 4x4, Flexiones con despegue de manos 4x6. 3) Flexibilidad (7m): Estiramiento de dorsales colgado y cadera profunda."
           },
           {
             id: "jue_run2",
             type: "run",
             dropset: false,
-            title: "Running Tempo — Bloque Umbral Anaeróbico",
+            title: "Running Tempo — Ritmo Sostenido",
             scheme: "15m prog + 25-30m a 4:00-4:05/km + 10m suave",
             defaultLoad: "12.0 km",
             defaultReps: "4:02 /km",
-            notes: "Mantén ritmo continuo sin pausas en el bloque central para acostumbrar el cuerpo al ritmo objetivo sub-40 en 10K."
+            notes: "Mantén ritmo continuo sin frenar en el bloque central para acostumbrar el cuerpo al ritmo objetivo sub-40 en 10K."
           }
         ]
       },
@@ -839,7 +851,7 @@
             scheme: "4 series · 8-10 reps · Descanso 2m",
             defaultLoad: "60",
             defaultReps: "10, 10, 9, 8",
-            notes: "Base actual 60 kg totales (30 kg c/u). Segundo estímulo semanal de empuje."
+            notes: "Base actual 60 kg totales (30 kg c/u). Segundo estímulo semanal de pecho."
           },
           {
             id: "vie_rumano",
@@ -849,7 +861,7 @@
             scheme: "4 series · 10-12 reps · Descanso 90s",
             defaultLoad: "55.25",
             defaultReps: "12, 12, 10, 10",
-            notes: "Base actual 55,25 kg. Bisagra de cadera pura sintiendo tensión en isquios y glúteos."
+            notes: "Base actual 55,25 kg. Lleva la cadera atrás manteniendo la espalda plana hasta sentir tirón en isquios."
           },
           {
             id: "vie_prensa",
@@ -859,7 +871,7 @@
             scheme: "3 series · 10 reps + DROP-SET en Extensión",
             defaultLoad: "60",
             defaultDrop: "45 -> 30",
-            notes: "Base actual 60 kg. Ejecuta drop-set en la última serie de extensión para bombear cuádriceps sin fatiga axial."
+            notes: "Base actual 60 kg. Haz drop-set en la última serie de extensión para trabajar cuádriceps sin cargar la espalda."
           },
           {
             id: "vie_remo_barra",
@@ -869,7 +881,7 @@
             scheme: "4 series · 10-12 reps · Descanso 90s",
             defaultLoad: "35",
             defaultReps: "12, 12, 12, 12",
-            notes: "Base actual 35 kg. Torso a 45 grados y tracción hacia el ombligo."
+            notes: "Base actual 35 kg. Torso inclinado a 45 grados y tira de la barra hacia el ombligo."
           },
           {
             id: "vie_predicador",
@@ -879,7 +891,7 @@
             scheme: "3 series · 12 reps",
             defaultLoad: "25",
             defaultReps: "12, 12, 10",
-            notes: "Base actual 25 kg. Recorrido completo sin despegar axilas del soporte."
+            notes: "Base actual 25 kg. Estira casi por completo abajo sin despegar los brazos del apoyo."
           },
           {
             id: "vie_frontal_polea",
@@ -889,27 +901,27 @@
             scheme: "3 series · 12 reps + DROP-SET final",
             defaultLoad: "6",
             defaultDrop: "4 -> 2",
-            notes: "Base actual 6 kg agarre martillo. Cierra frecuencia 2 de deltoides."
+            notes: "Base actual 6 kg agarre martillo. Cierra frecuencia 2 de hombro."
           },
           {
             id: "vie_run3",
             type: "run",
             dropset: false,
-            title: "Running Tirada Larga Aeróbica (Zona 2)",
-            scheme: "14 a 18 km · Ritmo conversacional (4:50-5:15/km)",
+            title: "Running Tirada Larga Suave (Zona 2)",
+            scheme: "14 a 18 km · Ritmo cómodo (4:50-5:15/km)",
             defaultLoad: "15.0 km",
             defaultReps: "5:00 /km",
-            notes: "Construcción de resistencia aeróbica para maratón manteniendo pulsaciones controladas en Zona 2."
+            notes: "Ritmo en el que puedas hablar sin agitarte para construir resistencia de maratón."
           },
           {
             id: "vie_nat3",
             type: "swim",
             dropset: false,
-            title: "Natación 3 — Fondo Continuo Progresivo",
-            scheme: "45-60 min · ~2000-2500m",
+            title: "Natación 3 — Fondo Continuo (Sin Apuro)",
+            scheme: "45-55 min · ~2000-2500m",
             defaultLoad: "2200m",
             defaultReps: "2:35 /100m",
-            notes: "4 bloques de 400m a 500m continuos con 45s de pausa, priorizando deslizamiento largo y patada de dos tiempos."
+            notes: "Nada 4 bloques seguidos de 400m a 500m con 45s de descanso entre bloques. Concéntrate en dar brazadas largas, estirar bien adelante y patear suave para no cansarte."
           }
         ]
       },
@@ -956,7 +968,7 @@
     }
 
     function getTodayKey() {
-      const idx = new Date().getDay(); // 0 = Sun
+      const idx = new Date().getDay();
       const map = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
       return map[idx] || 'lunes';
     }
@@ -1067,7 +1079,7 @@
               <span class="prev-val">${prevText}</span>
             </div>
 
-            <div class="inputs-grid ${item.dropset ? '' : ''}">
+            <div class="inputs-grid">
               <div class="input-group">
                 <label>${loadLabel}</label>
                 <div class="input-row">
