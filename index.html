@@ -5,14 +5,53 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="ALZA 2027" />
+  <meta name="apple-mobile-web-app-title" content="ALZA" />
   <meta name="theme-color" content="#000000" />
-  <title>Hybrid Tracker 2027</title>
-  <link rel="apple-touch-icon" href="Alza.png" />
-  <link rel="icon" type="image/png" href="Alza.png" />
+  <title>ALZA — Hybrid Tracker</title>
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="512x512" href="Alza.png" />
+  <link id="faviconIcon" rel="icon" type="image/png" href="Alza.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+  <script>
+    /* Genera el ícono 512x512 con la flecha ampliada para la pantalla de inicio de iPhone */
+    (function generateLargeTouchIcon() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#000000';
+        ctx.fillRect(0, 0, 512, 512);
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 34;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+
+        /* Trazo en alza ampliado centrando el símbolo en el lienzo */
+        ctx.beginPath();
+        ctx.moveTo(106, 368);
+        ctx.lineTo(208, 266);
+        ctx.lineTo(266, 324);
+        ctx.lineTo(406, 184);
+        ctx.stroke();
+
+        /* Punta de flecha superior derecha */
+        ctx.beginPath();
+        ctx.moveTo(312, 184);
+        ctx.lineTo(406, 184);
+        ctx.lineTo(406, 278);
+        ctx.stroke();
+
+        const dataUrl = canvas.toDataURL('image/png');
+        const appleLink = document.getElementById('appleTouchIcon');
+        const favLink = document.getElementById('faviconIcon');
+        if (appleLink) appleLink.href = dataUrl;
+        if (favLink) favLink.href = dataUrl;
+      } catch (e) {}
+    })();
+  </script>
   <style>
     :root {
       --bg: #000000;
@@ -42,10 +81,6 @@
       line-height: 1.4;
       overscroll-behavior-y: none;
       -webkit-font-smoothing: antialiased;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
     }
 
     /* Compact Sticky Header */
@@ -143,48 +178,6 @@
       padding: 14px 14px calc(36px + var(--safe-bottom)) 14px;
       max-width: 600px;
       margin: 0 auto;
-    }
-
-    /* Top 3 Action Buttons Replacing Day Title */
-    .top-actions-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .top-action-btn {
-      min-height: 42px;
-      padding: 6px 6px;
-      background: #000000;
-      color: #ffffff;
-      border: 1px solid var(--border);
-      font-family: var(--font-main);
-      font-size: 11px;
-      font-weight: 700;
-      line-height: 1.2;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-    }
-
-    .top-action-btn.primary {
-      border-color: #ffffff;
-    }
-
-    .top-action-btn.saved {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
-    }
-
-    .top-action-btn:active {
-      background: #ffffff;
-      color: #000000;
     }
 
     /* Discipline Section Divider */
@@ -614,7 +607,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v5';
+    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v6';
     const STORAGE_KEY_SETS = 'alza_hybrid_sets_v5';
     const STORAGE_KEY_PREV = 'alza_hybrid_prev_sets_v5';
     const STORAGE_KEY_SESSIONS = 'alza_hybrid_sessions_v5';
@@ -664,11 +657,6 @@
     const DEFAULT_PLAN = {
       lunes: {
         name: "Lunes",
-        topActions: [
-          { key: "gym", label: "Guardar Gym", disciplines: ["gym"] },
-          { key: "swim", label: "Guardar Natación", disciplines: ["swim"] },
-          { key: "both", label: "Guardar Ambas", disciplines: ["gym", "swim"] }
-        ],
         items: [
           {
             id: "lun_dom_prio",
@@ -807,11 +795,6 @@
       },
       martes: {
         name: "Martes",
-        topActions: [
-          { key: "plyo", label: "Guardar Plio 35m", disciplines: ["plyo"] },
-          { key: "run", label: "Guardar Running", disciplines: ["run"] },
-          { key: "both", label: "Guardar Ambas", disciplines: ["plyo", "run"] }
-        ],
         items: [
           {
             id: "mar_plio",
@@ -833,11 +816,6 @@
       },
       miercoles: {
         name: "Miércoles",
-        topActions: [
-          { key: "gym", label: "Guardar Gym", disciplines: ["gym"] },
-          { key: "swim", label: "Guardar Natación", disciplines: ["swim"] },
-          { key: "both", label: "Guardar Ambas", disciplines: ["gym", "swim"] }
-        ],
         items: [
           {
             id: "mie_pm_prio",
@@ -972,11 +950,6 @@
       },
       jueves: {
         name: "Jueves",
-        topActions: [
-          { key: "plyo", label: "Guardar Plio 35m", disciplines: ["plyo"] },
-          { key: "run", label: "Guardar Running", disciplines: ["run"] },
-          { key: "both", label: "Guardar Ambas", disciplines: ["plyo", "run"] }
-        ],
         items: [
           {
             id: "jue_plio",
@@ -998,11 +971,6 @@
       },
       viernes: {
         name: "Viernes",
-        topActions: [
-          { key: "gym", label: "Guardar Gym", disciplines: ["gym"] },
-          { key: "cardio", label: "Guardar Run + Natación", disciplines: ["run", "swim"] },
-          { key: "all", label: "Guardar Todo", disciplines: ["gym", "run", "swim"] }
-        ],
         items: [
           {
             id: "vie_banca_prio",
@@ -1248,20 +1216,7 @@
       const day = plan[currentDay];
       if (!day) return;
 
-      const dayMarks = sessionMarks[currentDay] || {};
-
-      /* 3 Top Action Buttons replacing day heading */
-      let html = `<div class="top-actions-grid">`;
-      (day.topActions || []).forEach((act, i) => {
-        const isSaved = !!dayMarks[act.key];
-        const isLast = i === day.topActions.length - 1;
-        html += `
-          <button class="top-action-btn ${isLast ? 'primary' : ''} ${isSaved ? 'saved' : ''}" onclick="handleTopAction('${act.key}')">
-            ${isSaved ? '✓ ' : ''}${act.label}
-          </button>
-        `;
-      });
-      html += `</div>`;
+      let html = '';
 
       DISCIPLINE_ORDER.forEach(discType => {
         const groupItems = day.items.filter(item => item.type === discType);
@@ -1310,7 +1265,6 @@
               </div>
           `;
 
-          /* Only GYM has load/reps squares */
           if (item.type === 'gym') {
             const state = getExerciseState(item);
             html += `
@@ -1371,7 +1325,7 @@
           html += `</article>`;
         });
 
-        /* Save button right below the last Gym exercise before the next sport starts */
+        /* Botón único de guardar justo debajo del último ejercicio de Gym */
         if (discType === 'gym') {
           html += `
             <button class="gym-save-btn" onclick="saveGymBlock()">Guardar Entreno de Gym</button>
@@ -1424,25 +1378,6 @@
       showToast("Cargas de Gym guardadas");
     }
 
-    function handleTopAction(actionKey) {
-      const day = plan[currentDay];
-      if (!day) return;
-      const act = (day.topActions || []).find(a => a.key === actionKey);
-      if (!act) return;
-
-      if (act.disciplines.includes('gym')) {
-        saveGymBlock();
-      }
-
-      if (!sessionMarks[currentDay]) sessionMarks[currentDay] = {};
-      sessionMarks[currentDay][actionKey] = !sessionMarks[currentDay][actionKey];
-      saveStorage(STORAGE_KEY_SESSIONS, sessionMarks);
-
-      renderDayBar();
-      renderMain();
-      showToast(`${act.label}: ${sessionMarks[currentDay][actionKey] ? 'OK' : 'Desmarcado'}`);
-    }
-
     /* Per-exercise 2:30 min timer */
     function formatTime(sec) {
       const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -1461,7 +1396,7 @@
 
       if (activeTimerInterval) clearInterval(activeTimerInterval);
       activeTimerId = itemId;
-      activeTimerSec = 150; // 2:30 min
+      activeTimerSec = 150;
       renderMain();
 
       activeTimerInterval = setInterval(() => {
