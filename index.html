@@ -17,10 +17,11 @@
     :root {
       --bg: #000000;
       --surface: #0a0a0a;
+      --surface-alt: #111111;
       --border: #262626;
       --border-strong: #ffffff;
       --text: #ffffff;
-      --text-muted: #8a8a8a;
+      --text-muted: #8e8e8e;
       --safe-top: env(safe-area-inset-top, 0px);
       --safe-bottom: env(safe-area-inset-bottom, 0px);
       --font-main: 'Helvetica Now Display', 'Helvetica Neue', Helvetica, -apple-system, BlinkMacSystemFont, Arial, sans-serif;
@@ -52,7 +53,7 @@
       position: sticky;
       top: 0;
       z-index: 40;
-      background: rgba(0, 0, 0, 0.94);
+      background: rgba(0, 0, 0, 0.95);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border);
@@ -117,30 +118,33 @@
       color: #000000;
     }
 
-    /* Day Selector */
+    /* Day Selector (Lunes a Viernes) */
     .day-bar {
       display: grid;
-      grid-template-columns: repeat(7, 1fr);
+      grid-template-columns: repeat(5, 1fr);
       border-bottom: 1px solid var(--border);
       background: #000000;
+      position: sticky;
+      top: calc(55px + var(--safe-top));
+      z-index: 35;
     }
 
     .day-btn {
-      height: 48px;
-      background: transparent;
+      height: 50px;
+      background: #000000;
       border: none;
       border-right: 1px solid var(--border);
       color: var(--text-muted);
       font-family: var(--font-main);
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 3px;
+      gap: 4px;
     }
 
     .day-btn:last-child {
@@ -163,98 +167,90 @@
       opacity: 1;
     }
 
-    /* Filter Pills */
-    .filter-bar {
-      display: flex;
-      overflow-x: auto;
-      gap: 8px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--border);
-      scrollbar-width: none;
-    }
-
-    .filter-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .filter-chip {
-      height: 34px;
-      padding: 0 12px;
-      background: #000000;
-      color: var(--text-muted);
-      border: 1px solid var(--border);
-      font-family: var(--font-main);
-      font-size: 12px;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
-    .filter-chip.active {
-      background: #ffffff;
-      color: #000000;
-      border-color: #ffffff;
-      font-weight: 700;
-    }
-
     /* Main Container */
     main {
-      padding: 16px 16px calc(92px + var(--safe-bottom)) 16px;
+      padding: 18px 16px calc(96px + var(--safe-bottom)) 16px;
       max-width: 600px;
       margin: 0 auto;
     }
 
     .day-header {
-      margin-bottom: 16px;
-      padding-bottom: 12px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
       border-bottom: 1px solid var(--border);
     }
 
     .day-title {
       font-family: var(--font-main);
-      font-size: 22px;
+      font-size: 26px;
       font-weight: 700;
       letter-spacing: -0.02em;
     }
 
     .day-subtitle {
-      font-size: 12px;
+      font-size: 12.5px;
       color: var(--text-muted);
       margin-top: 4px;
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Rest Day View */
-    .rest-card {
-      border: 1px solid var(--border);
-      padding: 32px 20px;
-      text-align: center;
-      margin-top: 12px;
+    /* Discipline Section Divider */
+    .discipline-section {
+      margin-bottom: 32px;
     }
 
-    .rest-card h3 {
+    .discipline-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #ffffff;
+      color: #000000;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      border: 1px solid #ffffff;
+    }
+
+    .discipline-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .discipline-icon {
+      width: 22px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .discipline-name {
       font-family: var(--font-main);
-      font-size: 17px;
+      font-size: 15px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.06em;
-      margin-bottom: 8px;
     }
 
-    .rest-card p {
-      color: var(--text-muted);
-      font-size: 14px;
+    .discipline-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
     }
 
     /* Exercise / Session Card */
     .card {
       border: 1px solid var(--border);
       background: var(--surface);
-      padding: 16px;
-      margin-bottom: 14px;
+      padding: 15px;
+      margin-bottom: 12px;
       transition: border-color 0.15s ease;
+    }
+
+    .card.priority {
+      border-left: 3px solid #ffffff;
     }
 
     .card.completed {
@@ -263,17 +259,38 @@
 
     .card-top {
       display: flex;
-      justify-content: space-between;
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 10px;
+    }
+
+    .ex-thumb {
+      width: 58px;
+      height: 58px;
+      min-width: 58px;
+      border: 1px solid var(--border);
+      background: #000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4px;
+    }
+
+    .ex-thumb svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .card-info {
+      flex: 1;
+      min-width: 0;
     }
 
     .tag-row {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .tag {
@@ -285,6 +302,13 @@
       color: var(--text-muted);
     }
 
+    .tag.priority-tag {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
     .tag.dropset {
       border-color: #ffffff;
       color: #ffffff;
@@ -293,7 +317,7 @@
 
     .card-title {
       font-family: var(--font-main);
-      font-size: 17px;
+      font-size: 16.5px;
       font-weight: 700;
       line-height: 1.25;
       letter-spacing: -0.01em;
@@ -301,7 +325,7 @@
 
     .card-scheme {
       font-family: 'JetBrains Mono', monospace;
-      font-size: 12px;
+      font-size: 11.5px;
       color: var(--text-muted);
       margin-top: 4px;
     }
@@ -573,14 +597,6 @@
 
   <nav class="day-bar" id="dayBar"></nav>
 
-  <div class="filter-bar" id="filterBar">
-    <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">Todo</button>
-    <button class="filter-chip" data-filter="gym" onclick="setFilter('gym')">Gym</button>
-    <button class="filter-chip" data-filter="plyo" onclick="setFilter('plyo')">Plio + Flex 35m</button>
-    <button class="filter-chip" data-filter="run" onclick="setFilter('run')">Running</button>
-    <button class="filter-chip" data-filter="swim" onclick="setFilter('swim')">Natación</button>
-  </div>
-
   <main id="mainContent"></main>
 
   <div class="bottom-bar">
@@ -610,200 +626,284 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v3';
+    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v4';
     const STORAGE_KEY_LOGS = 'alza_hybrid_logs_v2';
     const STORAGE_KEY_PREV = 'alza_hybrid_prev_v2';
+
+    /* Esquemas visuales minimalistas en blanco y negro por tipo de movimiento */
+    const VISUALS = {
+      pullup: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="12" x2="54" y2="12"/><circle cx="32" cy="22" r="4"/><path d="M22 12 L26 28 L38 28 L42 12"/><line x1="32" y1="28" x2="32" y2="44"/><line x1="32" y1="44" x2="27" y2="56"/><line x1="32" y1="44" x2="37" y2="56"/><path d="M14 28 L14 18 M11 21 L14 18 L17 21" stroke-width="1.6"/></svg>`,
+      bench: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="46" x2="52" y2="46"/><line x1="18" y1="46" x2="18" y2="54"/><line x1="46" y1="46" x2="46" y2="54"/><circle cx="20" cy="40" r="3.5"/><line x1="24" y1="41" x2="46" y2="41"/><line x1="32" y1="41" x2="32" y2="24"/><line x1="14" y1="24" x2="50" y2="24"/><circle cx="14" cy="24" r="3"/><circle cx="50" cy="24" r="3"/></svg>`,
+      incline: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="50" x2="42" y2="32"/><line x1="36" y1="36" x2="36" y2="52"/><circle cx="38" cy="26" r="3.5"/><line x1="34" y1="31" x2="22" y2="42"/><line x1="32" y1="31" x2="32" y2="16"/><rect x="28" y="13" width="8" height="4"/></svg>`,
+      fly: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="10" y1="12" x2="10" y2="54"/><line x1="54" y1="12" x2="54" y2="54"/><circle cx="32" cy="22" r="4"/><line x1="32" y1="26" x2="32" y2="42"/><path d="M10 18 L24 30 L32 30 L40 30 L54 18"/><line x1="32" y1="42" x2="27" y2="54"/><line x1="32" y1="42" x2="37" y2="54"/></svg>`,
+      deadlift: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="20" r="4"/><path d="M36 24 L26 36 L24 50"/><line x1="26" y1="36" x2="34" y2="50"/><line x1="34" y1="26" x2="34" y2="48"/><line x1="14" y1="48" x2="54" y2="48"/><circle cx="16" cy="48" r="5"/><circle cx="52" cy="48" r="5"/></svg>`,
+      squat: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="16" y1="10" x2="16" y2="56"/><line x1="12" y1="22" x2="48" y2="22"/><circle cx="32" cy="17" r="4"/><path d="M32 22 L28 36 L38 42 L34 54"/><line x1="28" y1="36" x2="24" y2="54"/></svg>`,
+      legpress: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 48 L26 48 L26 36"/><circle cx="20" cy="32" r="3.5"/><path d="M22 36 L24 46 L38 34 L48 24"/><line x1="44" y1="18" x2="52" y2="28"/></svg>`,
+      legext: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 44 L32 44 L32 54"/><circle cx="22" cy="24" r="3.5"/><line x1="22" y1="28" x2="22" y2="44"/><line x1="22" y1="44" x2="46" y2="42"/><circle cx="46" cy="44" r="3"/></svg>`,
+      legcurl: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="42" x2="52" y2="42"/><circle cx="18" cy="36" r="3.5"/><line x1="22" y1="39" x2="38" y2="39"/><path d="M38 39 L46 26"/><circle cx="47" cy="25" r="2.5"/></svg>`,
+      row: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="14" x2="12" y2="52"/><circle cx="42" cy="24" r="4"/><line x1="42" y1="28" x2="42" y2="44"/><line x1="42" y1="44" x2="24" y2="44"/><line x1="12" y1="36" x2="42" y2="34"/></svg>`,
+      barbellrow: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="42" cy="22" r="4"/><path d="M39 25 L26 34 L24 52"/><line x1="26" y1="34" x2="32" y2="52"/><line x1="34" y1="29" x2="34" y2="42"/><line x1="18" y1="42" x2="50" y2="42"/><circle cx="18" cy="42" r="4"/><circle cx="50" cy="42" r="4"/></svg>`,
+      pulldown: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="32" y1="8" x2="32" y2="20"/><line x1="16" y1="20" x2="48" y2="20"/><circle cx="32" cy="29" r="4"/><path d="M18 20 L24 34 L40 34 L46 20"/><line x1="32" y1="33" x2="32" y2="46"/><line x1="24" y1="46" x2="40" y2="46"/></svg>`,
+      shoulder: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="28" r="4"/><line x1="32" y1="32" x2="32" y2="50"/><path d="M22 14 L22 34 L42 34 L42 14"/><rect x="18" y="12" width="8" height="3"/><rect x="38" y="12" width="8" height="3"/></svg>`,
+      lateral: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="20" r="4"/><line x1="32" y1="24" x2="32" y2="42"/><line x1="12" y1="28" x2="52" y2="28"/><line x1="32" y1="42" x2="27" y2="56"/><line x1="32" y1="42" x2="37" y2="56"/><circle cx="11" cy="28" r="2.5"/><circle cx="53" cy="28" r="2.5"/></svg>`,
+      biceps: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="18" r="4"/><line x1="30" y1="22" x2="30" y2="42"/><path d="M30 26 L30 36 L40 28"/><circle cx="41" cy="27" r="2.5"/><line x1="30" y1="42" x2="26" y2="56"/><line x1="30" y1="42" x2="34" y2="56"/></svg>`,
+      triceps: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="42" y1="8" x2="42" y2="36"/><circle cx="28" cy="18" r="4"/><line x1="28" y1="22" x2="28" y2="42"/><path d="M28 26 L34 34 L44 36"/><line x1="28" y1="42" x2="24" y2="56"/><line x1="28" y1="42" x2="32" y2="56"/></svg>`,
+      plyo: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="34" y="38" width="18" height="16"/><circle cx="24" cy="16" r="4"/><path d="M24 20 L22 30 L30 34"/><path d="M22 30 L16 36"/><path d="M14 48 L22 40" stroke-dasharray="2 2"/></svg>`,
+      run: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="38" cy="16" r="4"/><path d="M36 20 L30 32 L40 40 L36 52"/><path d="M30 32 L20 38 L14 34"/><path d="M26 24 L36 24 L44 20"/></svg>`,
+      swim: `<svg viewBox="0 0 64 64" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 42 Q 18 38, 26 42 T 42 42 T 56 42"/><circle cx="42" cy="28" r="4"/><path d="M16 34 L36 32 L48 22"/><path d="M28 32 L24 24"/></svg>`
+    };
+
+    const DISCIPLINE_META = {
+      gym: {
+        label: "Gimnasio — Full Body",
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5v11M17.5 6.5v11M3 9v6M21 9v6M6.5 12h11"/></svg>`
+      },
+      plyo: {
+        label: "Pliometría + Flexibilidad",
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>`
+      },
+      run: {
+        label: "Running",
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="15" cy="4" r="2"/><path d="M10 22l2-7 4 3v4M7 13l4-4 4 2 4-3"/></svg>`
+      },
+      swim: {
+        label: "Natación",
+        icon: `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 18c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0"/><circle cx="16" cy="7" r="2"/><path d="M4 13l8-2 5-3"/></svg>`
+      }
+    };
 
     const DEFAULT_PLAN = {
       lunes: {
         name: "Lunes",
-        subtitle: "Gym Full Body A (Empuje + Tracción + Cuádriceps) + Natación 1",
+        subtitle: "Prioridad Gym: Dominadas · Full Body Frecuencia 2 + Natación 1",
         items: [
           {
-            id: "lun_banca",
+            id: "lun_dom_prio",
             type: "gym",
+            visual: "pullup",
+            priority: true,
             dropset: false,
-            title: "Press Banca Plano con Barra",
-            scheme: "4 series · 4-6 reps · Descanso 2m30",
-            defaultLoad: "85",
-            defaultReps: "5, 5, 4, 4",
-            notes: "Fuerza máxima rumbo a 100 kg. Pausa controlada en el pecho y empuje explosivo."
-          },
-          {
-            id: "lun_dominadas",
-            type: "gym",
-            dropset: false,
-            title: "Dominadas Lastradas",
-            scheme: "4 series · 6-8 reps · Descanso 2m",
+            title: "Dominadas (Prioridad del Día)",
+            scheme: "4 series · Fuerza / Volumen · Descanso 2m",
             defaultLoad: "10",
-            defaultReps: "7, 7, 6, 6",
-            notes: "Añade disco en cinturón. Escápulas firmes y barbilla por encima de la barra."
+            defaultReps: "8, 8, 7, 7",
+            notes: "Ejercicio principal del lunes. Alterna series lastradas (10 kg) con repeticiones estrictas buscando subir tu techo rumbo a las 40 seguidas."
           },
           {
-            id: "lun_smith",
+            id: "lun_inclinado",
             type: "gym",
+            visual: "incline",
             dropset: false,
-            title: "Sentadilla en Máquina Smith",
-            scheme: "4 series · 8-10 reps · Descanso 2m",
-            defaultLoad: "100",
-            defaultReps: "10, 10, 9, 8",
-            notes: "Base actual de 100 kg. Controla la bajada y sube sin bloquear rodillas arriba."
-          },
-          {
-            id: "lun_remo_polea",
-            type: "gym",
-            dropset: true,
-            title: "Remo en Polea Baja, Agarre Ancho",
-            scheme: "3 series · 12 reps + DROP-SET final",
-            defaultLoad: "24",
-            defaultDrop: "18 -> 12",
-            notes: "En la última serie baja el peso dos veces seguidas sin descanso hasta el fallo técnico."
+            title: "Press de Banca Inclinado con Mancuernas",
+            scheme: "4 series · 10 reps · Descanso 2m",
+            defaultLoad: "60",
+            defaultReps: "10, 10, 10, 10",
+            notes: "Base actual: 60 kg (2 series) y 55 kg (2 series). Empuje superior controlado."
           },
           {
             id: "lun_aperturas",
             type: "gym",
+            visual: "fly",
             dropset: true,
-            title: "Aperturas con Polea / Pec Deck",
-            scheme: "3 series · 10 reps + DROP-SET final",
+            title: "Aperturas con Polea",
+            scheme: "4 series · 10 reps + DROP-SET final",
             defaultLoad: "30",
-            defaultDrop: "20 -> 15",
-            notes: "Estiramiento máximo del pecho al abrir y apriete de 1 segundo al juntar al centro."
+            defaultDrop: "25 -> 15",
+            notes: "Base actual 30 kg / 25 kg. En la última serie ejecuta descarga doble sin descanso."
+          },
+          {
+            id: "lun_smith",
+            type: "gym",
+            visual: "squat",
+            dropset: false,
+            title: "Sentadilla con Máquina Smith",
+            scheme: "4 series · 10 reps · Descanso 2m",
+            defaultLoad: "100",
+            defaultReps: "10, 10, 10, 10",
+            notes: "Base actual 100 kg. Primer estímulo semanal de pierna."
+          },
+          {
+            id: "lun_remo_baja",
+            type: "gym",
+            visual: "row",
+            dropset: true,
+            title: "Remo con Polea Baja, Sentado, Agarre Ancho",
+            scheme: "4 series · 12 reps + DROP-SET final",
+            defaultLoad: "24",
+            defaultDrop: "18 -> 12",
+            notes: "Base actual 24 kg. Mantén espalda recta y lleva el agarre al abdomen con drop-set al final."
+          },
+          {
+            id: "lun_elev_lat",
+            type: "gym",
+            visual: "lateral",
+            dropset: false,
+            title: "Elevación Lateral con Mancuernas",
+            scheme: "4 series · 10 reps",
+            defaultLoad: "25",
+            defaultReps: "10, 10, 10, 10",
+            notes: "Base actual 25 kg. Controla la bajada sin balancear el torso."
+          },
+          {
+            id: "lun_curl_inc",
+            type: "gym",
+            visual: "biceps",
+            dropset: false,
+            title: "Curl de Bíceps Inclinado con Mancuernas",
+            scheme: "4 series · 12 reps",
+            defaultLoad: "25",
+            defaultReps: "12, 12, 12, 12",
+            notes: "Base actual 25 kg. Codos apuntando al suelo durante todo el recorrido."
           },
           {
             id: "lun_triceps_alta",
             type: "gym",
+            visual: "triceps",
             dropset: true,
             title: "Extensión de Tríceps con Polea Alta",
-            scheme: "3 series · 12 reps + DROP-SET final",
+            scheme: "4 series · 12 reps + DROP-SET final",
             defaultLoad: "10",
             defaultDrop: "7.5 -> 5",
-            notes: "Codos pegados al torso. En la última serie encadena dos bajadas de placas."
-          },
-          {
-            id: "lun_facepull",
-            type: "gym",
-            dropset: false,
-            title: "Tirón a la Cara con Polea Alta",
-            scheme: "3 series · 15 reps · Salud de hombro",
-            defaultLoad: "6",
-            defaultReps: "15, 15, 15",
-            notes: "Lleva la cuerda hacia la frente rotando los pulgares hacia atrás."
+            notes: "Base actual 10 kg. Cierra el día con drop-set en polea alta."
           },
           {
             id: "lun_nat1",
             type: "swim",
+            visual: "swim",
             dropset: false,
             title: "Natación 1 — Técnica y Deslizamiento",
             scheme: "40 min · ~1200-1400m (Post-Gym)",
             defaultLoad: "1300m",
             defaultReps: "2:55 /100m",
-            notes: "1) 200m suave para soltar. 2) 4x50m esperando adelante: un brazo queda estirado al frente hasta que la otra mano lo toca. 3) 4x50m pulgar al costado: al sacar el brazo del agua, sube el codo y roza tu costado desde la cadera hasta la axila antes de estirar. 4) 6x100m crol normal botando todo el aire por la nariz bajo el agua."
+            notes: "1) 200m suaves. 2) 4x50m esperando adelante: un brazo queda estirado al frente hasta que la otra mano lo toca. 3) 4x50m pulgar al costado: al sacar el brazo del agua, sube el codo y roza tu costado desde la cadera hasta la axila antes de estirar. 4) 6x100m crol normal botando todo el aire bajo el agua."
           }
         ]
       },
       martes: {
         name: "Martes",
-        subtitle: "Pliometría y Flexibilidad (35 min) + Running Series VO2 Max",
+        subtitle: "Pliometría y Flexibilidad (35 min) + Running VO2 Max",
         items: [
           {
             id: "mar_plio",
             type: "plyo",
+            visual: "plyo",
             dropset: false,
-            title: "Bloque Pliométrico y Flexibilidad A (35 min)",
-            scheme: "10m Movilidad + 18m Pliometría + 7m Flexibilidad",
+            title: "Bloque Pliométrico y Flexibilidad A",
+            scheme: "35 min exactos · 10m Movilidad + 18m Plio + 7m Flex",
             defaultLoad: "35 min",
             defaultReps: "Completado",
-            notes: "1) Movilidad (10m): 90/90 cadera, flexores en zancada, tobillo en pared, giros de hombro. 2) Plio (18m): Saltos de tobillo rápidos 4x20, Saltos al cajón 4x5, Saltos largos hacia adelante 4x4, Zancadas con salto 3x6/lado, Lanzamiento balón medicinal 3x8. 3) Flexibilidad (7m): Isquios con banda, glúteo y extensión de espalda."
+            notes: "1) Movilidad (10m): 90/90 cadera, flexores en zancada, tobillo en pared, giros de hombro. 2) Pliometría (18m): Saltos de tobillo rápidos 4x20, Saltos al cajón 4x5, Saltos largos hacia adelante 4x4, Zancadas con salto 3x6/lado, Lanzamiento balón medicinal 3x8. 3) Flexibilidad (7m): Isquios con banda, glúteo y extensión de espalda."
           },
           {
             id: "mar_run1",
             type: "run",
+            visual: "run",
             dropset: false,
             title: "Running VO2 Max — Series 6 x 1000m",
             scheme: "15m calentamiento + 6x1000m (<3:45-3:50/km) + 10m suave",
             defaultLoad: "10.5 km",
             defaultReps: "3:47 /km",
-            notes: "Recuperación de 90 segundos al trote muy suave entre cada mil. Mantén pasos rápidos y braceo corto."
+            notes: "Recuperación de 90 segundos al trote muy suave entre cada mil. Pasos rápidos y braceo compacto."
           }
         ]
       },
       miercoles: {
         name: "Miércoles",
-        subtitle: "Gym Full Body B (Peso Muerto + Hombro + Tracción) + Natación 2",
+        subtitle: "Prioridad Gym: Peso Muerto · Full Body Frecuencia 2 + Natación 2",
         items: [
           {
-            id: "mie_pm",
+            id: "mie_pm_prio",
             type: "gym",
+            visual: "deadlift",
+            priority: true,
             dropset: false,
-            title: "Peso Muerto Convencional con Barra",
+            title: "Peso Muerto Convencional con Barra (Prioridad del Día)",
             scheme: "4 series · 5 reps · Aprendizaje técnico",
             defaultLoad: "70",
             defaultReps: "5, 5, 5, 5",
-            notes: "Progresión desde cero rumbo a 180 kg. Barra pegada a las tibias, espalda recta y empuje con piernas desde el suelo."
+            notes: "Prioridad del miércoles rumbo a 180 kg. Barra pegada a las tibias, espalda recta y empuje fuerte de piernas desde el suelo."
           },
           {
             id: "mie_arnold",
             type: "gym",
+            visual: "shoulder",
             dropset: false,
             title: "Press Arnold con Mancuernas",
-            scheme: "4 series · 8-10 reps · Descanso 90s",
+            scheme: "4 series · 10 reps · Descanso 90s",
             defaultLoad: "50",
-            defaultReps: "10, 10, 9, 8",
-            notes: "Base actual de 50 kg totales (25 kg por mancuerna). Controla el giro sin arquear la espalda baja."
-          },
-          {
-            id: "mie_dom_vol",
-            type: "gym",
-            dropset: false,
-            title: "Dominadas Estrictas (Volumen)",
-            scheme: "4 series · 75% de tu máximo · Descanso 90s",
-            defaultLoad: "0",
-            defaultReps: "14, 13, 12, 11",
-            notes: "Suma repeticiones limpias sin llegar al fallo para construir resistencia rumbo a las 40 seguidas."
+            defaultReps: "10, 10, 10, 10",
+            notes: "Base actual 50 kg. Controla la rotación de muñecas sin arquear la espalda baja."
           },
           {
             id: "mie_jalon",
             type: "gym",
+            visual: "pulldown",
             dropset: true,
-            title: "Jalón al Pecho Polea Alta, Agarre Ancho",
-            scheme: "3 series · 12 reps + DROP-SET final",
+            title: "Jalón al Pecho con Polea Alta, Agarre Ancho",
+            scheme: "4 series · 12 reps + DROP-SET final",
             defaultLoad: "40",
             defaultDrop: "30 -> 20",
-            notes: "Base actual 40 kg. En la última serie ejecuta dos descargas rápidas de peso manteniendo el pecho alto."
+            notes: "Base actual 40 kg. En la última serie realiza dos bajadas de placas seguidas."
           },
           {
-            id: "mie_femoral",
+            id: "mie_prensa",
             type: "gym",
+            visual: "legpress",
             dropset: false,
-            title: "Flexión de Piernas (Sentado o Tumbado)",
-            scheme: "3 series · 12 reps · Control en bajada",
+            title: "Prensa de Piernas",
+            scheme: "4 series · 10 reps · Descanso 2m",
+            defaultLoad: "60",
+            defaultReps: "10, 10, 10, 10",
+            notes: "Base actual 60 kg. Baja controlado sin despegar la cadera del respaldo."
+          },
+          {
+            id: "mie_flex_sentado",
+            type: "gym",
+            visual: "legcurl",
+            dropset: false,
+            title: "Flexión de Piernas a Una Pierna, Sentado",
+            scheme: "4 series · 12 reps",
             defaultLoad: "30",
-            defaultReps: "12, 12, 12",
-            notes: "Base actual 30 kg. Protege la parte posterior del muslo durante las series rápidas de carrera."
+            defaultReps: "12, 12, 12, 12",
+            notes: "Base actual 30 kg. Trabajo unilateral de isquiotibiales para carrera."
           },
           {
-            id: "mie_laterales",
+            id: "mie_pecdeck",
             type: "gym",
+            visual: "fly",
             dropset: false,
-            title: "Elevación Lateral con Mancuernas",
-            scheme: "3 series · 10-12 reps",
-            defaultLoad: "25",
-            defaultReps: "10, 10, 10",
-            notes: "Base actual 25 kg. Sube guiando con los codos y frena la bajada 2 segundos."
+            title: "Pec Deck (Mariposa)",
+            scheme: "4 series · 10 reps",
+            defaultLoad: "45",
+            defaultReps: "10, 10, 10, 10",
+            notes: "Base actual 45 kg. Segundo estímulo de pecho de la semana."
           },
           {
-            id: "mie_brazos_polea",
+            id: "mie_predicador",
             type: "gym",
+            visual: "biceps",
+            dropset: false,
+            title: "Curl Predicador con Barra EZ",
+            scheme: "4 series · 12 reps",
+            defaultLoad: "25",
+            defaultReps: "12, 12, 12, 12",
+            notes: "Base actual 25 kg. Recorrido completo apoyando bien los brazos."
+          },
+          {
+            id: "mie_triceps_baja",
+            type: "gym",
+            visual: "triceps",
             dropset: true,
-            title: "Curl Polea Baja + Extensión Tríceps Polea Baja",
-            scheme: "3 superseries · 12 reps + DROP-SET final",
-            defaultLoad: "25 / 10",
-            defaultDrop: "18 / 7.5",
-            notes: "Haz bíceps (25 kg) y pasa directo a tríceps (10 kg) sin descanso; en la 3ra vuelta baja peso."
+            title: "Extensión de Tríceps Polea Baja, de Pie, Martillo",
+            scheme: "4 series · 12 reps + DROP-SET final",
+            defaultLoad: "10",
+            defaultDrop: "7.5 -> 5",
+            notes: "Base actual 10 kg. Mantén el brazo firme tras la cabeza y haz drop-set al final."
           },
           {
             id: "mie_nat2",
             type: "swim",
+            visual: "swim",
             dropset: false,
             title: "Natación 2 — Series Cortas y Fuerza de Brazos",
             scheme: "45 min · ~1600-1800m (Post-Gym)",
@@ -820,16 +920,18 @@
           {
             id: "jue_plio",
             type: "plyo",
+            visual: "plyo",
             dropset: false,
-            title: "Bloque Pliométrico y Flexibilidad B (35 min)",
-            scheme: "10m Movilidad + 18m Pliometría Unilateral + 7m Flex",
+            title: "Bloque Pliométrico y Flexibilidad B",
+            scheme: "35 min exactos · 10m Movilidad + 18m Plio + 7m Flex",
             defaultLoad: "35 min",
             defaultReps: "Completado",
-            notes: "1) Movilidad (10m): Balanceos de pierna, giros de tronco, círculos de tobillo y apertura de pecho en pared. 2) Plio (18m): Saltos laterales de patinador 4x6/lado, Saltos a una pierna 3x10/pierna, Caída desde escalón y rebote rápido 4x4, Flexiones con despegue de manos 4x6. 3) Flexibilidad (7m): Estiramiento de dorsales colgado y cadera profunda."
+            notes: "1) Movilidad (10m): Balanceos de pierna, giros de tronco, círculos de tobillo y apertura de pecho en pared. 2) Pliometría (18m): Saltos laterales de patinador 4x6/lado, Saltos a una pierna 3x10/pierna, Caída desde escalón y rebote rápido 4x4, Flexiones con despegue de manos 4x6. 3) Flexibilidad (7m): Estiramiento de dorsales colgado y cadera profunda."
           },
           {
             id: "jue_run2",
             type: "run",
+            visual: "run",
             dropset: false,
             title: "Running Tempo — Ritmo Sostenido",
             scheme: "15m prog + 25-30m a 4:00-4:05/km + 10m suave",
@@ -841,444 +943,8 @@
       },
       viernes: {
         name: "Viernes",
-        subtitle: "Gym Full Body C (Frecuencia 2) + Tirada Larga Z2 + Natación 3",
+        subtitle: "Prioridad Gym: Press Banca · Full Body Frecuencia 2 + Running Z2 + Natación 3",
         items: [
           {
-            id: "vie_inclinado",
-            type: "gym",
-            dropset: false,
-            title: "Press Banca Inclinado con Mancuernas",
-            scheme: "4 series · 8-10 reps · Descanso 2m",
-            defaultLoad: "60",
-            defaultReps: "10, 10, 9, 8",
-            notes: "Base actual 60 kg totales (30 kg c/u). Segundo estímulo semanal de pecho."
-          },
-          {
-            id: "vie_rumano",
-            type: "gym",
-            dropset: false,
-            title: "Peso Muerto Rumano con Mancuernas",
-            scheme: "4 series · 10-12 reps · Descanso 90s",
-            defaultLoad: "55.25",
-            defaultReps: "12, 12, 10, 10",
-            notes: "Base actual 55,25 kg. Lleva la cadera atrás manteniendo la espalda plana hasta sentir tirón en isquios."
-          },
-          {
-            id: "vie_prensa",
-            type: "gym",
-            dropset: true,
-            title: "Prensa de Piernas + Extensión de Piernas",
-            scheme: "3 series · 10 reps + DROP-SET en Extensión",
-            defaultLoad: "60",
-            defaultDrop: "45 -> 30",
-            notes: "Base actual 60 kg. Haz drop-set en la última serie de extensión para trabajar cuádriceps sin cargar la espalda."
-          },
-          {
-            id: "vie_remo_barra",
-            type: "gym",
-            dropset: false,
-            title: "Remo con Barra",
-            scheme: "4 series · 10-12 reps · Descanso 90s",
-            defaultLoad: "35",
-            defaultReps: "12, 12, 12, 12",
-            notes: "Base actual 35 kg. Torso inclinado a 45 grados y tira de la barra hacia el ombligo."
-          },
-          {
-            id: "vie_predicador",
-            type: "gym",
-            dropset: false,
-            title: "Curl Predicador con Barra EZ",
-            scheme: "3 series · 12 reps",
-            defaultLoad: "25",
-            defaultReps: "12, 12, 10",
-            notes: "Base actual 25 kg. Estira casi por completo abajo sin despegar los brazos del apoyo."
-          },
-          {
-            id: "vie_frontal_polea",
-            type: "gym",
-            dropset: true,
-            title: "Elevación Frontal a Una Mano Polea Baja",
-            scheme: "3 series · 12 reps + DROP-SET final",
-            defaultLoad: "6",
-            defaultDrop: "4 -> 2",
-            notes: "Base actual 6 kg agarre martillo. Cierra frecuencia 2 de hombro."
-          },
-          {
-            id: "vie_run3",
-            type: "run",
-            dropset: false,
-            title: "Running Tirada Larga Suave (Zona 2)",
-            scheme: "14 a 18 km · Ritmo cómodo (4:50-5:15/km)",
-            defaultLoad: "15.0 km",
-            defaultReps: "5:00 /km",
-            notes: "Ritmo en el que puedas hablar sin agitarte para construir resistencia de maratón."
-          },
-          {
-            id: "vie_nat3",
-            type: "swim",
-            dropset: false,
-            title: "Natación 3 — Fondo Continuo (Sin Apuro)",
-            scheme: "45-55 min · ~2000-2500m",
-            defaultLoad: "2200m",
-            defaultReps: "2:35 /100m",
-            notes: "Nada 4 bloques seguidos de 400m a 500m con 45s de descanso entre bloques. Concéntrate en dar brazadas largas, estirar bien adelante y patear suave para no cansarte."
-          }
-        ]
-      },
-      sabado: {
-        name: "Sábado",
-        subtitle: "Descanso Total — Recuperación Activa Opcional",
-        rest: true,
-        items: []
-      },
-      domingo: {
-        name: "Domingo",
-        subtitle: "Descanso Total — Preparación Semanal",
-        rest: true,
-        items: []
-      }
-    };
-
-    const DAY_KEYS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
-    const DAY_LABELS = ['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'];
-
-    let plan = loadStorage(STORAGE_KEY_PLAN, DEFAULT_PLAN);
-    let logs = loadStorage(STORAGE_KEY_LOGS, {});
-    let prevLoads = loadStorage(STORAGE_KEY_PREV, {});
-    let currentDay = getTodayKey();
-    let currentFilter = 'all';
-    let timerInterval = null;
-    let timerSeconds = 90;
-
-    function loadStorage(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
-      } catch (e) {
-        return JSON.parse(JSON.stringify(fallback));
-      }
-    }
-
-    function saveStorage(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch (e) {
-        showToast("Error guardando en memoria local");
-      }
-    }
-
-    function getTodayKey() {
-      const idx = new Date().getDay();
-      const map = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
-      return map[idx] || 'lunes';
-    }
-
-    function renderDayBar() {
-      const bar = document.getElementById('dayBar');
-      bar.innerHTML = DAY_KEYS.map((key, idx) => {
-        const dayObj = plan[key];
-        const hasDone = dayObj && dayObj.items && dayObj.items.some(it => logs[it.id]?.done);
-        return `
-          <button class="day-btn ${key === currentDay ? 'active' : ''} ${hasDone ? 'has-done' : ''}" onclick="selectDay('${key}')">
-            <span>${DAY_LABELS[idx]}</span>
-            <span class="day-dot"></span>
-          </button>
-        `;
-      }).join('');
-    }
-
-    function selectDay(dayKey) {
-      currentDay = dayKey;
-      renderDayBar();
-      renderMain();
-    }
-
-    function setFilter(filter) {
-      currentFilter = filter;
-      document.querySelectorAll('.filter-chip').forEach(btn => {
-        btn.classList.toggle('active', btn.dataset.filter === filter);
-      });
-      renderMain();
-    }
-
-    function renderMain() {
-      const main = document.getElementById('mainContent');
-      const day = plan[currentDay];
-      if (!day) return;
-
-      let html = `
-        <div class="day-header">
-          <div class="day-title">${day.name}</div>
-          <div class="day-subtitle">${day.subtitle}</div>
-        </div>
-      `;
-
-      if (day.rest) {
-        html += `
-          <div class="rest-card">
-            <h3>Fin de Semana Libre</h3>
-            <p>Sin sesiones programadas. Prioriza sueño, hidratación y recuperación muscular.</p>
-          </div>
-        `;
-        main.innerHTML = html;
-        return;
-      }
-
-      const filtered = day.items.filter(item => currentFilter === 'all' || item.type === currentFilter);
-
-      if (filtered.length === 0) {
-        html += `
-          <div class="rest-card">
-            <h3>Sin bloques en este filtro</h3>
-            <p>Selecciona "Todo" para ver las sesiones programadas de ${day.name}.</p>
-          </div>
-        `;
-        main.innerHTML = html;
-        return;
-      }
-
-      filtered.forEach(item => {
-        const entry = logs[item.id] || {};
-        const prev = prevLoads[item.id] || {};
-        const isDone = !!entry.done;
-
-        const valLoad = entry.load !== undefined ? entry.load : (prev.load || item.defaultLoad || '');
-        const valReps = entry.reps !== undefined ? entry.reps : (prev.reps || item.defaultReps || '');
-        const valDrop = entry.drop !== undefined ? entry.drop : (prev.drop || item.defaultDrop || '');
-
-        const prevText = prev.load
-          ? `${prev.load}${item.type === 'gym' ? ' kg' : ''} ${prev.reps ? '· ' + prev.reps : ''} ${prev.drop ? '(Drop: ' + prev.drop + ')' : ''}`
-          : `Base: ${item.defaultLoad}${item.type === 'gym' ? ' kg' : ''}`;
-
-        const typeLabel = {
-          gym: 'GYM',
-          plyo: 'PLIO + FLEX',
-          run: 'RUNNING',
-          swim: 'NATACIÓN'
-        }[item.type] || item.type.toUpperCase();
-
-        const loadLabel = item.type === 'gym' ? 'Carga Actual (kg)' : (item.type === 'run' ? 'Distancia / Vol' : (item.type === 'swim' ? 'Metros Totales' : 'Duración'));
-        const repLabel = item.type === 'gym' ? 'Series x Reps' : (item.type === 'run' ? 'Ritmo (/km)' : (item.type === 'swim' ? 'Ritmo (/100m)' : 'Estado'));
-
-        html += `
-          <article class="card ${isDone ? 'completed' : ''}" id="card_${item.id}">
-            <div class="card-top">
-              <div>
-                <div class="tag-row">
-                  <span class="tag">${typeLabel}</span>
-                  ${item.dropset ? '<span class="tag dropset">DROP-SET</span>' : ''}
-                </div>
-                <div class="card-title">${item.title}</div>
-                <div class="card-scheme">${item.scheme}</div>
-              </div>
-              <button class="check-btn" onclick="toggleDone('${item.id}')" aria-label="Completar">${isDone ? '✓' : '○'}</button>
-            </div>
-
-            <div class="prev-box">
-              <span class="prev-label">ANTERIOR</span>
-              <span class="prev-val">${prevText}</span>
-            </div>
-
-            <div class="inputs-grid">
-              <div class="input-group">
-                <label>${loadLabel}</label>
-                <div class="input-row">
-                  <input type="text" value="${valLoad}" onchange="updateField('${item.id}', 'load', this.value)" />
-                  ${item.type === 'gym' ? `<button class="btn-step" onclick="incrementLoad('${item.id}', 2.5)">+2.5</button>` : ''}
-                </div>
-              </div>
-              <div class="input-group">
-                <label>${repLabel}</label>
-                <input type="text" value="${valReps}" onchange="updateField('${item.id}', 'reps', this.value)" />
-              </div>
-            </div>
-
-            ${item.dropset ? `
-              <div class="inputs-grid single" style="margin-top:8px;">
-                <div class="input-group">
-                  <label>Descarga Drop-Set (kg)</label>
-                  <input type="text" value="${valDrop}" placeholder="Ej. 18 -> 12" onchange="updateField('${item.id}', 'drop', this.value)" />
-                </div>
-              </div>
-            ` : ''}
-
-            ${item.notes ? `<div class="notes-text">${item.notes}</div>` : ''}
-          </article>
-        `;
-      });
-
-      main.innerHTML = html;
-    }
-
-    function updateField(id, field, value) {
-      if (!logs[id]) logs[id] = {};
-      logs[id][field] = value;
-      saveStorage(STORAGE_KEY_LOGS, logs);
-    }
-
-    function incrementLoad(id, delta) {
-      const item = findItem(id);
-      const currentVal = logs[id]?.load !== undefined ? logs[id].load : (prevLoads[id]?.load || item?.defaultLoad || '0');
-      const num = parseFloat(String(currentVal).replace(',', '.'));
-      if (!isNaN(num)) {
-        const next = (num + delta).toFixed(num % 1 === 0 && delta % 1 === 0 ? 0 : 2).replace(/\.00$/, '');
-        updateField(id, 'load', next);
-        renderMain();
-      }
-    }
-
-    function toggleDone(id) {
-      if (!logs[id]) logs[id] = {};
-      logs[id].done = !logs[id].done;
-      saveStorage(STORAGE_KEY_LOGS, logs);
-      renderDayBar();
-      renderMain();
-    }
-
-    function findItem(id) {
-      for (const k of DAY_KEYS) {
-        const found = plan[k].items.find(it => it.id === id);
-        if (found) return found;
-      }
-      return null;
-    }
-
-    function saveSessionToHistory() {
-      const day = plan[currentDay];
-      if (!day || day.rest) {
-        showToast("Día de descanso");
-        return;
-      }
-      let updatedCount = 0;
-      day.items.forEach(item => {
-        const entry = logs[item.id] || {};
-        const load = entry.load !== undefined ? entry.load : (prevLoads[item.id]?.load || item.defaultLoad);
-        const reps = entry.reps !== undefined ? entry.reps : (prevLoads[item.id]?.reps || item.defaultReps);
-        const drop = entry.drop !== undefined ? entry.drop : (prevLoads[item.id]?.drop || item.defaultDrop);
-        prevLoads[item.id] = { load, reps, drop, date: new Date().toLocaleDateString('es-UY') };
-        updatedCount++;
-      });
-      saveStorage(STORAGE_KEY_PREV, prevLoads);
-      renderMain();
-      showToast(`Guardado (${updatedCount} bloques)`);
-    }
-
-    function copyReportForGemini() {
-      const lines = [`REPORTE ALZA 2027 — ${new Date().toLocaleDateString('es-UY')}`, ''];
-      DAY_KEYS.forEach(k => {
-        const day = plan[k];
-        if (day.rest) return;
-        lines.push(`=== ${day.name.toUpperCase()} ===`);
-        day.items.forEach(it => {
-          const cur = logs[it.id] || {};
-          const prev = prevLoads[it.id] || {};
-          const load = cur.load || prev.load || it.defaultLoad || '-';
-          const reps = cur.reps || prev.reps || it.defaultReps || '-';
-          const drop = cur.drop || prev.drop || it.defaultDrop || '';
-          const status = cur.done ? '[HECHO]' : '[PEND]';
-          lines.push(`${status} ${it.title}: ${load}${it.type === 'gym' ? 'kg' : ''} | ${reps}${drop ? ' | Drop: ' + drop : ''}`);
-        });
-        lines.push('');
-      });
-
-      const text = lines.join('\n');
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => showToast("Reporte copiado para Gemini"));
-      } else {
-        const ta = document.createElement('textarea');
-        ta.value = text;
-        document.body.appendChild(ta);
-        ta.select();
-        document.execCommand('copy');
-        document.body.removeChild(ta);
-        showToast("Reporte copiado para Gemini");
-      }
-    }
-
-    /* Timer */
-    function formatTime(sec) {
-      const m = String(Math.floor(sec / 60)).padStart(2, '0');
-      const s = String(sec % 60).padStart(2, '0');
-      return `${m}:${s}`;
-    }
-
-    function startTimer(sec) {
-      stopTimer();
-      timerSeconds = sec;
-      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
-      timerInterval = setInterval(() => {
-        timerSeconds--;
-        if (timerSeconds <= 0) {
-          stopTimer();
-          document.getElementById('timerDisplay').textContent = "00:00";
-          showToast("Descanso terminado");
-          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
-        } else {
-          document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
-        }
-      }, 1000);
-    }
-
-    function stopTimer() {
-      if (timerInterval) clearInterval(timerInterval);
-      timerInterval = null;
-    }
-
-    /* JSON Modal */
-    function openJsonModal() {
-      document.getElementById('jsonTextarea').value = '';
-      document.getElementById('jsonModal').classList.add('open');
-    }
-
-    function closeJsonModal() {
-      document.getElementById('jsonModal').classList.remove('open');
-    }
-
-    function exportBackupJson() {
-      const backup = { plan, prevLoads, logs };
-      const str = JSON.stringify(backup, null, 2);
-      document.getElementById('jsonTextarea').value = str;
-      if (navigator.clipboard) navigator.clipboard.writeText(str);
-      showToast("Respaldo JSON copiado");
-    }
-
-    function importPlanJson() {
-      const raw = document.getElementById('jsonTextarea').value.trim();
-      if (!raw) return;
-      try {
-        const parsed = JSON.parse(raw);
-        if (parsed.plan) {
-          plan = parsed.plan;
-          if (parsed.prevLoads) prevLoads = parsed.prevLoads;
-          if (parsed.logs) logs = parsed.logs;
-        } else if (parsed.lunes) {
-          plan = parsed;
-        } else {
-          throw new Error("Formato inválido");
-        }
-        saveStorage(STORAGE_KEY_PLAN, plan);
-        saveStorage(STORAGE_KEY_PREV, prevLoads);
-        saveStorage(STORAGE_KEY_LOGS, logs);
-        closeJsonModal();
-        renderDayBar();
-        renderMain();
-        showToast("Plan actualizado correctamente");
-      } catch (e) {
-        showToast("Error: JSON inválido");
-      }
-    }
-
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg;
-      t.style.display = 'block';
-      clearTimeout(t._to);
-      t._to = setTimeout(() => { t.style.display = 'none'; }, 2400);
-    }
-
-    // Init
-    renderDayBar();
-    renderMain();
-  </script>
-</body>
-</html>
+            id: "vie_banca_prio",
+            type: "
