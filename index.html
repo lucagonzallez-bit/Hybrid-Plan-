@@ -5,1387 +5,1268 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-  <meta name="apple-mobile-web-app-title" content="HYBRID // 2027" />
-  <title>HYBRID // 2027 — Control de Cargas y Rutinas</title>
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="apple-mobile-web-app-title" content="ALZA 2027" />
+  <meta name="theme-color" content="#000000" />
+  <title>ALZA — Hybrid Tracker 2027</title>
+  <link rel="apple-touch-icon" href="Alza.png" />
+  <link rel="icon" type="image/png" href="Alza.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700;800&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          },
-          colors: {
-            pitch: '#000000',
-            surface: '#0C0C0C',
-            elevated: '#161616',
-            hairline: '#262626',
-            muted: '#888888',
-            subtle: '#E5E5E5',
-          }
-        }
-      }
-    };
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --sat: env(safe-area-inset-top, 0px);
-      --sab: env(safe-area-inset-bottom, 0px);
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --border: #262626;
+      --border-strong: #ffffff;
+      --text: #ffffff;
+      --text-muted: #8a8a8a;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
     }
+
     * {
       box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
-    html, body {
-      background-color: #000000;
-      color: #FFFFFF;
       margin: 0;
       padding: 0;
-      overflow-x: hidden;
-      width: 100%;
+      -webkit-tap-highlight-color: transparent;
     }
-    body {
-      padding-top: var(--sat);
-      padding-bottom: calc(96px + var(--sab));
+
+    html, body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px;
+      line-height: 1.4;
+      overscroll-behavior-y: none;
+      -webkit-font-smoothing: antialiased;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.94);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: calc(12px + var(--safe-top)) 16px 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
     }
-    /* Prevent iOS auto-zoom on input focus */
-    input[type="number"], input[type="text"], textarea {
-      font-size: 16px !important;
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
     }
-    /* Custom monochrome checkboxes */
-    input[type="checkbox"].mono-check {
-      appearance: none;
-      -webkit-appearance: none;
-      width: 22px;
-      height: 22px;
-      min-width: 22px;
-      border: 1px solid #FFFFFF;
-      border-radius: 6px;
-      background-color: #000000;
+
+    .brand-logo {
+      width: 30px;
+      height: 30px;
+      object-fit: contain;
+      border: 1px solid var(--border);
+      background: #000;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .btn-icon, .btn-sync {
+      height: 36px;
+      background: #000000;
+      color: #ffffff;
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 0 10px;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: background-color 0.15s ease;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
-    input[type="checkbox"].mono-check:checked {
-      background-color: #FFFFFF;
+
+    .btn-sync {
+      border-color: #ffffff;
     }
-    input[type="checkbox"].mono-check:checked::after {
-      content: "✓";
+
+    .btn-icon:active, .btn-sync:active {
+      background: #ffffff;
       color: #000000;
-      font-weight: 900;
-      font-size: 13px;
-      line-height: 1;
     }
-    .frosted-black {
-      background-color: rgba(0, 0, 0, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+
+    /* Day Selector */
+    .day-bar {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      border-bottom: 1px solid var(--border);
+      background: #000000;
+    }
+
+    .day-btn {
+      height: 48px;
+      background: transparent;
+      border: none;
+      border-right: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+    }
+
+    .day-btn:last-child {
+      border-right: none;
+    }
+
+    .day-btn.active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .day-dot {
+      width: 4px;
+      height: 4px;
+      background: currentColor;
+      opacity: 0;
+    }
+
+    .day-btn.has-done .day-dot {
+      opacity: 1;
+    }
+
+    /* Filter Pills */
+    .filter-bar {
+      display: flex;
+      overflow-x: auto;
+      gap: 8px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .filter-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .filter-chip {
+      height: 34px;
+      padding: 0 12px;
+      background: #000000;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    main {
+      padding: 16px 16px calc(92px + var(--safe-bottom)) 16px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .day-header {
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .day-title {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .day-subtitle {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* Rest Day View */
+    .rest-card {
+      border: 1px solid var(--border);
+      padding: 32px 20px;
+      text-align: center;
+      margin-top: 12px;
+    }
+
+    .rest-card h3 {
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 8px;
+    }
+
+    .rest-card p {
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* Exercise / Session Card */
+    .card {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card.completed {
+      border-color: #ffffff;
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .tag {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+
+    .tag.dropset {
+      border-color: #ffffff;
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.3;
+    }
+
+    .card-scheme {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .check-btn {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      border: 1px solid var(--border);
+      background: #000000;
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card.completed .check-btn {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Previous Load Banner */
+    .prev-box {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 0;
+      margin: 10px 0 12px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    .prev-label {
+      color: var(--text-muted);
+    }
+
+    .prev-val {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    /* Inputs Grid */
+    .inputs-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .inputs-grid.single {
+      grid-template-columns: 1fr;
+    }
+
+    .input-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .input-group label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .input-row {
+      display: flex;
+      gap: 4px;
+    }
+
+    input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      height: 44px;
+      background: #000000;
+      border: 1px solid var(--border);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      padding: 0 10px;
+      border-radius: 0;
+      -webkit-appearance: none;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: #ffffff;
+    }
+
+    .btn-step {
+      height: 44px;
+      padding: 0 10px;
+      background: #000000;
+      border: 1px solid var(--border);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-step:active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .notes-text {
+      font-size: 13px;
+      color: #cccccc;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    /* Bottom Action Bar */
+    .bottom-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.96);
+      border-top: 1px solid var(--border);
+      padding: 10px 16px calc(10px + var(--safe-bottom)) 16px;
+      display: flex;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .timer-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .timer-display {
+      font-size: 15px;
+      font-weight: 700;
+      min-width: 52px;
+    }
+
+    .btn-mini {
+      height: 38px;
+      padding: 0 10px;
+      background: #000000;
+      border: 1px solid var(--border);
+      color: #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .btn-mini:active {
+      background: #ffffff;
+      color: #000000;
+    }
+
+    .btn-save {
+      height: 40px;
+      padding: 0 14px;
+      background: #ffffff;
+      color: #000000;
+      border: 1px solid #ffffff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-save:active {
+      background: #000000;
+      color: #ffffff;
+    }
+
+    /* Modal for JSON Import/Export */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.9);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 500px;
+      background: #000000;
+      border: 1px solid #ffffff;
+      padding: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .modal textarea {
+      height: 160px;
+      padding: 10px;
+      font-size: 12px;
+      resize: none;
+      margin-bottom: 12px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: calc(64px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%);
+      background: #ffffff;
+      color: #000000;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 10px 16px;
+      z-index: 80;
+      display: none;
+      white-space: nowrap;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-white selection:text-black">
+<body>
 
-  <!-- ===================================================================== -->
-  <!-- TOP STICKY HEADER                                                     -->
-  <!-- ===================================================================== -->
-  <header class="sticky top-0 z-40 frosted-black border-b border-hairline px-4 py-3.5">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-      <div class="min-w-0">
-        <h1 class="text-base font-black tracking-wider text-white uppercase truncate">
-          HYBRID // 2027
-        </h1>
-        <p class="text-[11px] font-mono text-muted tracking-tight truncate">
-          Lunes a Viernes · Frecuencia 2-3
-        </p>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <!-- History Drawer Trigger -->
-        <button onclick="openHistoryModal()" aria-label="Historial"
-          class="min-h-[44px] px-3 rounded-xl border border-hairline bg-surface text-white text-xs font-semibold active:bg-white active:text-black transition">
-          Historial
-        </button>
-
-        <!-- Sync with Gemini Chat Button -->
-        <button id="btn-copy-gemini" onclick="copyGeminiReport()"
-          class="min-h-[44px] px-3.5 rounded-xl bg-white text-black text-xs font-extrabold tracking-tight active:scale-95 transition flex items-center gap-1.5">
-          <span id="copy-gemini-label">Copiar p/ Gemini</span>
-        </button>
-      </div>
+  <header>
+    <div class="brand">
+      <img src="Alza.png" alt="ALZA" class="brand-logo" onerror="this.style.display='none'" />
+      <span class="brand-title">ALZA</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn-icon" onclick="openJsonModal()" title="Importar / Exportar JSON">JSON</button>
+      <button class="btn-sync" onclick="copyReportForGemini()">Copiar p/ Gemini</button>
     </div>
   </header>
 
-  <!-- ===================================================================== -->
-  <!-- MAIN CONTAINER                                                        -->
-  <!-- ===================================================================== -->
-  <main class="max-w-lg mx-auto px-4 pt-4 space-y-5">
+  <nav class="day-bar" id="dayBar"></nav>
 
-    <!-- DAY SELECTOR BAR (MON - FRI + WEEKEND FREE NOTE) -->
-    <section aria-label="Selector de días" class="space-y-2">
-      <div class="grid grid-cols-5 gap-1.5" id="day-selector">
-        <!-- Injected by JS -->
+  <div class="filter-bar" id="filterBar">
+    <button class="filter-chip active" data-filter="all" onclick="setFilter('all')">Todo</button>
+    <button class="filter-chip" data-filter="gym" onclick="setFilter('gym')">Gym</button>
+    <button class="filter-chip" data-filter="plyo" onclick="setFilter('plyo')">Plio + Flex 35m</button>
+    <button class="filter-chip" data-filter="run" onclick="setFilter('run')">Running</button>
+    <button class="filter-chip" data-filter="swim" onclick="setFilter('swim')">Natación</button>
+  </div>
+
+  <main id="mainContent"></main>
+
+  <div class="bottom-bar">
+    <div class="timer-box">
+      <span class="timer-display" id="timerDisplay">01:30</span>
+      <button class="btn-mini" onclick="startTimer(90)">90s</button>
+      <button class="btn-mini" onclick="startTimer(150)">2m30</button>
+      <button class="btn-mini" onclick="stopTimer()">Stop</button>
+    </div>
+    <button class="btn-save" onclick="saveSessionToHistory()">Guardar Sesión</button>
+  </div>
+
+  <div class="modal-backdrop" id="jsonModal">
+    <div class="modal">
+      <div class="modal-header">
+        <span class="modal-title">Plan y Respaldo (JSON)</span>
+        <button class="btn-mini" onclick="closeJsonModal()">Cerrar</button>
       </div>
-      <div class="flex items-center justify-between px-3 py-2 rounded-xl border border-hairline bg-surface text-[11px] font-mono text-muted">
-        <span>SÁBADO Y DOMINGO: DESCANSO LIBRE</span>
-        <span id="active-day-badge" class="text-white font-bold uppercase">LUNES</span>
-      </div>
-    </section>
-
-    <!-- DISCIPLINE FILTER PILLS -->
-    <section aria-label="Filtro por disciplina">
-      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" id="discipline-filters">
-        <!-- Injected by JS -->
-      </div>
-    </section>
-
-    <!-- WORKOUT BLOCKS CONTAINER -->
-    <section id="workout-container" class="space-y-5">
-      <!-- Injected dynamically by JS -->
-    </section>
-
-    <!-- PRIMARY SAVE SESSION CTA -->
-    <section class="pt-1 pb-4">
-      <button onclick="saveFullDaySession()"
-        class="w-full min-h-[52px] rounded-2xl bg-white text-black font-black text-sm tracking-wide uppercase active:scale-[0.99] transition border border-white">
-        Guardar Sesión del Día
-      </button>
-      <p class="text-center text-[11px] font-mono text-muted mt-2">
-        Actualiza automáticamente "ANTERIOR" para tu próxima sesión.
-      </p>
-    </section>
-
-  </main>
-
-  <!-- ===================================================================== -->
-  <!-- FLOATING STICKY REST TIMER BAR                                        -->
-  <!-- ===================================================================== -->
-  <div id="floating-timer-bar" class="fixed bottom-0 inset-x-0 z-40 frosted-black border-t border-hairline px-4 py-2.5"
-       style="padding-bottom: calc(10px + var(--sab));">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div id="timer-readout" class="font-mono text-xl font-extrabold tracking-tight text-white tabular-nums">
-          00:00
-        </div>
-        <div id="timer-label" class="text-[11px] font-mono text-muted truncate">
-          Cronómetro descanso
-        </div>
-      </div>
-
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="startRestTimer(60)" class="min-h-[40px] min-w-[42px] px-2 rounded-lg border border-hairline bg-surface text-white font-mono text-xs font-bold active:bg-white active:text-black">60s</button>
-        <button onclick="startRestTimer(90)" class="min-h-[40px] min-w-[42px] px-2 rounded-lg border border-hairline bg-surface text-white font-mono text-xs font-bold active:bg-white active:text-black">90s</button>
-        <button onclick="startRestTimer(120)" class="min-h-[40px] min-w-[42px] px-2 rounded-lg border border-hairline bg-surface text-white font-mono text-xs font-bold active:bg-white active:text-black">2m</button>
-        <button onclick="startRestTimer(180)" class="min-h-[40px] min-w-[42px] px-2 rounded-lg border border-hairline bg-surface text-white font-mono text-xs font-bold active:bg-white active:text-black">3m</button>
-        <button id="btn-stop-timer" onclick="stopRestTimer()" class="hidden min-h-[40px] px-2.5 rounded-lg bg-white text-black font-mono text-xs font-extrabold">Parar</button>
+      <textarea id="jsonTextarea" placeholder="Pega aquí el código JSON de actualización entregado por Gemini o copia tu respaldo actual..."></textarea>
+      <div class="modal-actions">
+        <button class="btn-mini" onclick="exportBackupJson()">Copiar Respaldo</button>
+        <button class="btn-save" onclick="importPlanJson()">Importar Plan</button>
       </div>
     </div>
   </div>
 
-  <!-- ===================================================================== -->
-  <!-- TOAST FEEDBACK (PURE MONOCHROME)                                      -->
-  <!-- ===================================================================== -->
-  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 hidden max-w-[92vw] px-4 py-3 rounded-xl bg-white text-black border border-black font-mono text-xs font-bold shadow-2xl">
-    <span id="toast-text">Guardado</span>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- HISTORY & DATA DRAWER / MODAL                                         -->
-  <!-- ===================================================================== -->
-  <div id="history-modal" class="fixed inset-0 z-50 hidden bg-black/95 flex flex-col">
-    <div class="border-b border-hairline px-4 py-3.5 flex items-center justify-between max-w-lg w-full mx-auto">
-      <div>
-        <h2 class="text-sm font-black uppercase tracking-wider text-white">Historial & Respaldo</h2>
-        <p class="text-[11px] font-mono text-muted">Almacenamiento local en dispositivo</p>
-      </div>
-      <button onclick="closeHistoryModal()" class="min-h-[44px] min-w-[44px] rounded-xl border border-hairline bg-surface text-white font-mono text-sm font-bold">
-        ✕
-      </button>
-    </div>
-
-    <div class="flex-1 overflow-y-auto px-4 py-4 space-y-5 max-w-lg w-full mx-auto">
-      <!-- Backup / Export Tools -->
-      <div class="p-3.5 rounded-2xl border border-hairline bg-surface space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-bold uppercase tracking-wide text-white">Datos Locales (JSON)</span>
-          <button onclick="toggleBackupEditor()" class="text-[11px] font-mono underline text-subtle">
-            Importar / Exportar
-          </button>
-        </div>
-        <div id="backup-editor" class="hidden space-y-2.5">
-          <textarea id="json-backup-box" rows="4" class="w-full rounded-xl bg-pitch border border-hairline p-2.5 font-mono text-xs text-white focus:outline-none focus:border-white"></textarea>
-          <div class="grid grid-cols-2 gap-2">
-            <button onclick="copyBackupJson()" class="min-h-[44px] rounded-xl border border-white text-white text-xs font-bold">Copiar JSON</button>
-            <button onclick="restoreBackupJson()" class="min-h-[44px] rounded-xl bg-white text-black text-xs font-extrabold">Restaurar</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- History List Header -->
-      <div class="flex items-center justify-between">
-        <h3 class="text-xs font-bold uppercase tracking-wider text-muted">Sesiones Guardadas</h3>
-        <button onclick="requestClearHistory()" class="min-h-[36px] px-3 rounded-lg border border-hairline text-[11px] font-mono text-muted hover:text-white">
-          Borrar Historial
-        </button>
-      </div>
-
-      <!-- Inline Confirmation Box (No native confirm()) -->
-      <div id="clear-confirm-box" class="hidden p-3.5 rounded-2xl border border-white bg-elevated space-y-3">
-        <p class="text-xs text-white font-medium">¿Confirmas eliminar el historial de sesiones? Las marcas "ANTERIOR" de cada ejercicio se conservarán.</p>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="cancelClearHistory()" class="min-h-[44px] rounded-xl border border-hairline text-white text-xs font-bold">Cancelar</button>
-          <button onclick="confirmClearHistory()" class="min-h-[44px] rounded-xl bg-white text-black text-xs font-extrabold">Sí, Borrar</button>
-        </div>
-      </div>
-
-      <div id="history-items-list" class="space-y-3 pb-10">
-        <!-- Injected by JS -->
-      </div>
-    </div>
-  </div>
+  <div class="toast" id="toast"></div>
 
   <script>
-    // =========================================================================
-    // 1. PROGRAM DATA (MON–FRI, FREQUENCY 2-3, STRICT USER SPECIFICATIONS)
-    // =========================================================================
-    const STORAGE_KEY = 'hybrid_2027_mono_v2';
+    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v2';
+    const STORAGE_KEY_LOGS = 'alza_hybrid_logs_v2';
+    const STORAGE_KEY_PREV = 'alza_hybrid_prev_v2';
 
-    const PROGRAM_DAYS = [
-      {
-        id: 'lunes',
-        short: 'LUN',
-        name: 'Lunes',
-        subtitle: 'Gym Full Body A + Natación 1',
-        blocks: [
+    const DEFAULT_PLAN = {
+      lunes: {
+        name: "Lunes",
+        subtitle: "Gym Full Body A (Empuje + Tracción + Cuádriceps) + Natación 1",
+        items: [
           {
-            id: 'lun_gym',
-            discipline: 'Gym',
-            title: 'Gym Full Body A — Fuerza Máxima',
-            meta: 'Frecuencia 1/3 Empuje, Tracción y Pierna',
-            exercises: [
-              {
-                id: 'lun_banca',
-                name: 'Press de Banca Plano',
-                scheme: '4x4-6 (80-85%)',
-                restLabel: '3 min',
-                restSec: 180,
-                hasDropSet: false,
-                seedPrev: { weight: '85', reps: '5, 5, 4, 4' }
-              },
-              {
-                id: 'lun_dom_lastradas',
-                name: 'Dominadas Lastradas',
-                scheme: '4x6-8',
-                restLabel: '2.5 min',
-                restSec: 150,
-                hasDropSet: false,
-                seedPrev: { weight: '10', reps: '7, 6, 6, 6' }
-              },
-              {
-                id: 'lun_sentadilla',
-                name: 'Sentadilla Trasera',
-                scheme: '3x6',
-                restLabel: '2.5 min',
-                restSec: 150,
-                hasDropSet: false,
-                seedPrev: { weight: '80', reps: '6, 6, 6' }
-              },
-              {
-                id: 'lun_remo_polea',
-                name: 'Remo en Polea Baja',
-                scheme: '3x10 + DROP-SET doble en última serie',
-                restLabel: '90s',
-                restSec: 90,
-                hasDropSet: true,
-                dropCount: 2,
-                seedPrev: { weight: '55', reps: '10, 10, 10', drop1: '45kg x 8', drop2: '35kg x 10' }
-              },
-              {
-                id: 'lun_triceps_polea',
-                name: 'Extensión de Tríceps en Polea',
-                scheme: '3x12 + DROP-SET en última serie',
-                restLabel: '75s',
-                restSec: 75,
-                hasDropSet: true,
-                dropCount: 1,
-                seedPrev: { weight: '30', reps: '12, 12, 12', drop1: '20kg x 10', drop2: '' }
-              },
-              {
-                id: 'lun_facepulls',
-                name: 'Face Pulls en Polea',
-                scheme: '3x15',
-                restLabel: '60s',
-                restSec: 60,
-                hasDropSet: false,
-                seedPrev: { weight: '20', reps: '15, 15, 15' }
-              }
-            ]
+            id: "lun_banca",
+            type: "gym",
+            dropset: false,
+            title: "Press Banca Plano con Barra",
+            scheme: "4 series · 4-6 reps · Descanso 2m30",
+            defaultLoad: "85",
+            defaultReps: "5, 5, 4, 4",
+            notes: "Fuerza máxima rumbo a 100 kg. Pausa controlada en el pecho y empuje explosivo."
           },
           {
-            id: 'lun_swim',
-            discipline: 'Natación',
-            title: 'Natación 1 — Técnica e Hidrodinámica',
-            meta: 'Volumen ~1200-1500m · Eficiencia de brazada',
-            tasks: [
-              '200m calentamiento suave (exhalación continua bajo el agua)',
-              '4x50m Punto Muerto (descanso 20s)',
-              '4x50m Rozando Axila / Zipper (descanso 20s)',
-              '4x50m Patada Lateral con tabla (descanso 20s)',
-              '6x100m Crol enfoque eficiencia de brazada (descanso 20s)'
-            ],
-            metrics: [
-              { key: 'dist', label: 'Metros Totales', placeholder: 'ej. 1400m' },
-              { key: 'pace', label: 'Ritmo /100m', placeholder: 'ej. 2:45 /100m' },
-              { key: 'time', label: 'Tiempo Total', placeholder: 'ej. 42 min' }
-            ]
+            id: "lun_dominadas",
+            type: "gym",
+            dropset: false,
+            title: "Dominadas Lastradas",
+            scheme: "4 series · 6-8 reps · Descanso 2m",
+            defaultLoad: "10",
+            defaultReps: "7, 7, 6, 6",
+            notes: "Añade disco en cinturón. Escápulas deprimidas y barbilla por encima de la barra."
+          },
+          {
+            id: "lun_smith",
+            type: "gym",
+            dropset: false,
+            title: "Sentadilla en Máquina Smith",
+            scheme: "4 series · 8-10 reps · Descanso 2m",
+            defaultLoad: "100",
+            defaultReps: "10, 10, 9, 8",
+            notes: "Base actual de 100 kg. Controla la bajada y sube sin bloquear rodillas arriba."
+          },
+          {
+            id: "lun_remo_polea",
+            type: "gym",
+            dropset: true,
+            title: "Remo en Polea Baja, Agarre Ancho",
+            scheme: "3 series · 12 reps + DROP-SET final",
+            defaultLoad: "24",
+            defaultDrop: "18 -> 12",
+            notes: "En la última serie baja el peso dos veces seguidas sin descanso hasta el fallo técnico."
+          },
+          {
+            id: "lun_aperturas",
+            type: "gym",
+            dropset: true,
+            title: "Aperturas con Polea / Pec Deck",
+            scheme: "3 series · 10 reps + DROP-SET final",
+            defaultLoad: "30",
+            defaultDrop: "20 -> 15",
+            notes: "Estiramiento máximo pectoral en excéntrica y contracción de 1 segundo al centro."
+          },
+          {
+            id: "lun_triceps_alta",
+            type: "gym",
+            dropset: true,
+            title: "Extensión de Tríceps con Polea Alta",
+            scheme: "3 series · 12 reps + DROP-SET final",
+            defaultLoad: "10",
+            defaultDrop: "7.5 -> 5",
+            notes: "Codos pegados al torso. En la última serie encadena dos bajadas de placas."
+          },
+          {
+            id: "lun_facepull",
+            type: "gym",
+            dropset: false,
+            title: "Tirón a la Cara con Polea Alta",
+            scheme: "3 series · 15 reps · Salud escapular",
+            defaultLoad: "6",
+            defaultReps: "15, 15, 15",
+            notes: "Rotación externa al final del recorrido para proteger hombros en banca y natación."
+          },
+          {
+            id: "lun_nat1",
+            type: "swim",
+            dropset: false,
+            title: "Natación 1 — Técnica e Hidrodinámica",
+            scheme: "40-45 min · ~1300-1500m (Post-Gym)",
+            defaultLoad: "1400m",
+            defaultReps: "2:55 /100m",
+            notes: "200m calentamiento + 4x50m punto muerto + 4x50m zipper + 4x50m patada lateral + 6x100m crol exhalando todo el aire bajo el agua."
           }
         ]
       },
-      {
-        id: 'martes',
-        short: 'MAR',
-        name: 'Martes',
-        subtitle: 'Pliometría y Flexibilidad A (35m) + Running 1',
-        blocks: [
+      martes: {
+        name: "Martes",
+        subtitle: "Pliometría y Flexibilidad (35 min) + Running Series VO2 Max",
+        items: [
           {
-            id: 'mar_plyo',
-            discipline: 'Pliometría 35m',
-            title: 'Pliometría y Flexibilidad A (35 min)',
-            meta: 'Pre-running · Reactividad elástica y movilidad profunda',
-            subBlocks: [
-              {
-                heading: 'Bloque 1 — Movilidad Dinámica (10 min)',
-                items: [
-                  'Balanceos de pierna frontales y laterales (2x12/lado)',
-                  "World's Greatest Stretch (5 reps lentas/lado)",
-                  'Movilidad de tobillo contra pared (2x30s/lado)',
-                  'Rotaciones torácicas en cuadrupedia (2x8/lado)'
-                ]
-              },
-              {
-                heading: 'Bloque 2 — Pliometría Reactiva (18 min)',
-                items: [
-                  'Pogo Jumps (3x20 contactos rápidos)',
-                  'Box Jumps con aterrizaje suave (4x5)',
-                  'Zancadas Pliométricas alternas (3x6 por pierna)',
-                  'Saltos Horizontales continuos (3x4)',
-                  'Lanzamiento pecho balón medicinal (3x8)'
-                ]
-              },
-              {
-                heading: 'Bloque 3 — Flexibilidad Profunda (7 min)',
-                items: [
-                  'Estiramiento flexor de cadera en zancada (45s/lado)',
-                  'Isquiotibiales PNF contracción-relajación (45s/lado)',
-                  'Sóleo / gemelo en pared e inmersión torácica (45s/lado)'
-                ]
-              }
-            ],
-            metrics: [
-              { key: 'time', label: 'Duración Efectiva', placeholder: '35 min' },
-              { key: 'notes', label: 'Sensaciones / Reactividad', placeholder: 'ej. Tobillos muy reactivos' }
-            ]
+            id: "mar_plio",
+            type: "plyo",
+            dropset: false,
+            title: "Bloque Pliométrico y Flexibilidad A (35 min)",
+            scheme: "10m Movilidad + 18m Pliometría + 7m Flexibilidad",
+            defaultLoad: "35 min",
+            defaultReps: "Completado",
+            notes: "1) Movilidad (10m): 90/90 cadera, flexores en zancada, dorsiflexión tobillo en pared, dislocaciones hombro. 2) Plio (18m): Pogo Jumps 4x20, Box Jumps 4x5, Saltos Horizontales 4x4, Zancadas Pliométricas 3x6/lado, Balón Medicinal 3x8. 3) Flexibilidad (7m): Isquios con banda, paloma glúteo y extensión torácica."
           },
           {
-            id: 'mar_run',
-            discipline: 'Running',
-            title: 'Running 1 — Series VO2 Max',
-            meta: 'Objetivo Sub-40 10K · Ritmo <3:45-3:50/km',
-            tasks: [
-              '15 min trote suave de calentamiento',
-              '6x1000m (<3:45-3:50/km, recuperación 90s trote)',
-              '10 min vuelta a la calma'
-            ],
-            metrics: [
-              { key: 'dist', label: 'Distancia Total', placeholder: 'ej. 11.5 km' },
-              { key: 'pace', label: 'Ritmo Series /km', placeholder: 'ej. 3:46 /km' },
-              { key: 'time', label: 'Tiempo Total', placeholder: 'ej. 52:00' }
-            ]
+            id: "mar_run1",
+            type: "run",
+            dropset: false,
+            title: "Running VO2 Max — Series 6 x 1000m",
+            scheme: "15m calentamiento + 6x1000m (<3:45-3:50/km) + 10m suave",
+            defaultLoad: "10.5 km",
+            defaultReps: "3:47 /km",
+            notes: "Recuperación de 90 segundos al trote muy suave entre cada mil. Mantén cadencia alta y braceo compacto."
           }
         ]
       },
-      {
-        id: 'miercoles',
-        short: 'MIÉ',
-        name: 'Miércoles',
-        subtitle: 'Gym Full Body B + Natación 2',
-        blocks: [
+      miercoles: {
+        name: "Miércoles",
+        subtitle: "Gym Full Body B (Peso Muerto + Hombro + Tracción) + Natación 2",
+        items: [
           {
-            id: 'mie_gym',
-            discipline: 'Gym',
-            title: 'Gym Full Body B — Potencia y Resistencia',
-            meta: 'Frecuencia 2/3 · Peso Muerto + Volumen Dominadas + Drop-Sets',
-            exercises: [
-              {
-                id: 'mie_pm',
-                name: 'Peso Muerto Convencional',
-                scheme: '4x5 (técnica impecable, RIR 3)',
-                restLabel: '3 min',
-                restSec: 180,
-                hasDropSet: false,
-                seedPrev: { weight: '60', reps: '5, 5, 5, 5' }
-              },
-              {
-                id: 'mie_press_inc',
-                name: 'Press Inclinado con Mancuernas',
-                scheme: '3x8-10',
-                restLabel: '2 min',
-                restSec: 120,
-                hasDropSet: false,
-                seedPrev: { weight: '28', reps: '10, 9, 8' }
-              },
-              {
-                id: 'mie_dom_submax',
-                name: 'Dominadas Estrictas Submáximas',
-                scheme: '4 series al 75% max reps (volumen hacia 40 seguidas)',
-                restLabel: '90s',
-                restSec: 90,
-                hasDropSet: false,
-                seedPrev: { weight: '0', reps: '14, 13, 12, 12' }
-              },
-              {
-                id: 'mie_jalon_pecho',
-                name: 'Jalón al Pecho en Polea',
-                scheme: '3x12 + DROP-SET doble',
-                restLabel: '90s',
-                restSec: 90,
-                hasDropSet: true,
-                dropCount: 2,
-                seedPrev: { weight: '55', reps: '12, 12, 11', drop1: '45kg x 8', drop2: '35kg x 10' }
-              },
-              {
-                id: 'mie_curl_polea',
-                name: 'Curl de Bíceps en Polea',
-                scheme: '3x12 + DROP-SET',
-                restLabel: '75s',
-                restSec: 75,
-                hasDropSet: true,
-                dropCount: 1,
-                seedPrev: { weight: '25', reps: '12, 12, 11', drop1: '17.5kg x 10', drop2: '' }
-              },
-              {
-                id: 'mie_elev_lat',
-                name: 'Elevaciones Laterales en Polea',
-                scheme: '3x15 + DROP-SET',
-                restLabel: '60s',
-                restSec: 60,
-                hasDropSet: true,
-                dropCount: 1,
-                seedPrev: { weight: '10', reps: '15, 15, 14', drop1: '7.5kg x 12', drop2: '' }
-              }
-            ]
+            id: "mie_pm",
+            type: "gym",
+            dropset: false,
+            title: "Peso Muerto Convencional con Barra",
+            scheme: "4 series · 5 reps · Aprendizaje técnico",
+            defaultLoad: "70",
+            defaultReps: "5, 5, 5, 5",
+            notes: "Progresión desde cero rumbo a 180 kg. Barra pegada a las tibias, espalda neutra y empuje con piernas desde el suelo."
           },
           {
-            id: 'mie_swim',
-            discipline: 'Natación',
-            title: 'Natación 2 — Intervalos de Ritmo',
-            meta: 'Volumen ~1600-2000m · Tolerancia umbral y tirón dorsal',
-            tasks: [
-              '300m calentamiento variado',
-              '10x100m ritmo fuerte controlado (recuperación 20s)',
-              '4x100m con Pull Buoy aislando tirón dorsal/tríceps (rec 20s)'
-            ],
-            metrics: [
-              { key: 'dist', label: 'Metros Totales', placeholder: 'ej. 1700m' },
-              { key: 'pace', label: 'Ritmo 100m', placeholder: 'ej. 2:20 /100m' },
-              { key: 'time', label: 'Tiempo Total', placeholder: 'ej. 46 min' }
-            ]
+            id: "mie_arnold",
+            type: "gym",
+            dropset: false,
+            title: "Press Arnold con Mancuernas",
+            scheme: "4 series · 8-10 reps · Descanso 90s",
+            defaultLoad: "50",
+            defaultReps: "10, 10, 9, 8",
+            notes: "Base actual de 50 kg totales (25 kg por mancuerna). Controla la rotación sin arquear zona lumbar."
+          },
+          {
+            id: "mie_dom_vol",
+            type: "gym",
+            dropset: false,
+            title: "Dominadas Estrictas (Volumen Submáximo)",
+            scheme: "4 series · 75% del máximo · Descanso 90s",
+            defaultLoad: "0",
+            defaultReps: "14, 13, 12, 11",
+            notes: "Acumulación de volumen limpio sin llegar al fallo muscular para construir resistencia hacia las 40 seguidas."
+          },
+          {
+            id: "mie_jalon",
+            type: "gym",
+            dropset: true,
+            title: "Jalón al Pecho Polea Alta, Agarre Ancho",
+            scheme: "3 series · 12 reps + DROP-SET final",
+            defaultLoad: "40",
+            defaultDrop: "30 -> 20",
+            notes: "Base actual 40 kg. En la última serie ejecuta dos descargas rápidas de peso manteniendo pecho alto."
+          },
+          {
+            id: "mie_femoral",
+            type: "gym",
+            dropset: false,
+            title: "Flexión de Piernas (Sentado o Tumbado)",
+            scheme: "3 series · 12 reps · Control excéntrico",
+            defaultLoad: "30",
+            defaultReps: "12, 12, 12",
+            notes: "Base actual 30 kg. Previene lesiones de isquiotibiales durante las series rápidas de carrera."
+          },
+          {
+            id: "mie_laterales",
+            type: "gym",
+            dropset: false,
+            title: "Elevación Lateral con Mancuernas",
+            scheme: "3 series · 10-12 reps",
+            defaultLoad: "25",
+            defaultReps: "10, 10, 10",
+            notes: "Base actual 25 kg. Eleva liderando con los codos y frena el descenso 2 segundos."
+          },
+          {
+            id: "mie_brazos_polea",
+            type: "gym",
+            dropset: true,
+            title: "Curl Polea Baja + Extensión Tríceps Polea Baja",
+            scheme: "3 superseries · 12 reps + DROP-SET final",
+            defaultLoad: "25 / 10",
+            defaultDrop: "18 / 7.5",
+            notes: "Superserie sin descanso entre bíceps (25 kg) y tríceps martillo (10 kg) con drop-set en la tercera vuelta."
+          },
+          {
+            id: "mie_nat2",
+            type: "swim",
+            dropset: false,
+            title: "Natación 2 — Intervalos de Ritmo y Umbral",
+            scheme: "45-50 min · ~1700-2000m (Post-Gym)",
+            defaultLoad: "1800m",
+            defaultReps: "2:40 /100m",
+            notes: "300m suave + 10x100m ritmo fuerte controlado con 20s descanso + 4x100m con Pull Buoy aislando tracción de dorsal y tríceps."
           }
         ]
       },
-      {
-        id: 'jueves',
-        short: 'JUE',
-        name: 'Jueves',
-        subtitle: 'Pliometría y Flexibilidad B (35m) + Running 2',
-        blocks: [
+      jueves: {
+        name: "Jueves",
+        subtitle: "Pliometría y Flexibilidad (35 min) + Running Rodaje Tempo",
+        items: [
           {
-            id: 'jue_plyo',
-            discipline: 'Pliometría 35m',
-            title: 'Pliometría y Flexibilidad B (35 min)',
-            meta: 'Unilateral y tren superior · Propulsión carrera y natación',
-            subBlocks: [
-              {
-                heading: 'Bloque 1 — Movilidad Dinámica (10 min)',
-                items: [
-                  'Dislocaciones de hombro con pica/banda (2x12)',
-                  'Movilidad 90/90 de cadera en suelo (60s continuos)',
-                  'Apertura escapular en cuadrupedia y pared (2x10)',
-                  'Círculos amplios de tobillo y skipping bajo (2 min)'
-                ]
-              },
-              {
-                heading: 'Bloque 2 — Pliometría Unilateral y Propulsión (18 min)',
-                items: [
-                  'Skater Jumps laterales (3x8 por lado)',
-                  'Single-Leg Hops hacia adelante (3x5 por pierna)',
-                  'Drop Jumps desde cajón bajo (3x5)',
-                  'Flexiones Pliométricas con despegue (4x6 — empuje en natación)',
-                  'Skipping alto reactivo (3x20m)'
-                ]
-              },
-              {
-                heading: 'Bloque 3 — Flexibilidad Profunda (7 min)',
-                items: [
-                  'Estiramiento profundo de dorsal ancho y hombro en banco (2x45s)',
-                  'Estiramiento de piriforme / glúteo Figura 4 (45s/lado)',
-                  'Cadena posterior completa en flexión profunda (60s)'
-                ]
-              }
-            ],
-            metrics: [
-              { key: 'time', label: 'Duración Efectiva', placeholder: '35 min' },
-              { key: 'notes', label: 'Sensaciones / Movilidad', placeholder: 'ej. Hombros sueltos' }
-            ]
+            id: "jue_plio",
+            type: "plyo",
+            dropset: false,
+            title: "Bloque Pliométrico y Flexibilidad B (35 min)",
+            scheme: "10m Movilidad + 18m Pliometría Unilateral + 7m Flex",
+            defaultLoad: "35 min",
+            defaultReps: "Completado",
+            notes: "1) Movilidad (10m): Balanceos pierna frontal/lateral, rotaciones torácicas, círculos tobillo y apertura pectoral en marco. 2) Plio (18m): Skater Jumps 4x6/lado, Single-Leg Hops 3x10/pierna, Drop Jumps desde 30cm 4x4, Flexiones Pliométricas 4x6. 3) Flexibilidad (7m): Dorsales en barra, flexores de cadera profundos y sóleo."
           },
           {
-            id: 'jue_run',
-            discipline: 'Running',
-            title: 'Running 2 — Rodaje Tempo / Umbral',
-            meta: 'Ritmo umbral sostenido 4:00-4:05/km',
-            tasks: [
-              '15 min progresivos hasta ritmo umbral',
-              '25-30 min continuos a ritmo umbral (4:00-4:05/km)',
-              '10 min suaves de enfriamiento'
-            ],
-            metrics: [
-              { key: 'dist', label: 'Distancia Total', placeholder: 'ej. 12.0 km' },
-              { key: 'pace', label: 'Ritmo Umbral /km', placeholder: 'ej. 4:02 /km' },
-              { key: 'time', label: 'Tiempo Total', placeholder: 'ej. 54:00' }
-            ]
+            id: "jue_run2",
+            type: "run",
+            dropset: false,
+            title: "Running Tempo — Bloque Umbral Anaeróbico",
+            scheme: "15m prog + 25-30m a 4:00-4:05/km + 10m suave",
+            defaultLoad: "12.0 km",
+            defaultReps: "4:02 /km",
+            notes: "Mantén ritmo continuo sin pausas en el bloque central para acostumbrar el cuerpo al ritmo objetivo sub-40 en 10K."
           }
         ]
       },
-      {
-        id: 'viernes',
-        short: 'VIE',
-        name: 'Viernes',
-        subtitle: 'Gym Full Body C + Running 3 + Natación 3',
-        blocks: [
+      viernes: {
+        name: "Viernes",
+        subtitle: "Gym Full Body C (Frecuencia 2) + Tirada Larga Z2 + Natación 3",
+        items: [
           {
-            id: 'vie_gym',
-            discipline: 'Gym',
-            title: 'Gym Full Body C — Frecuencia 2-3 Completa',
-            meta: 'Cierre semanal antes de sábado y domingo libres',
-            exercises: [
-              {
-                id: 'vie_pm_rumano',
-                name: 'Peso Muerto Rumano',
-                scheme: '3x8',
-                restLabel: '2.5 min',
-                restSec: 150,
-                hasDropSet: false,
-                seedPrev: { weight: '65', reps: '8, 8, 8' }
-              },
-              {
-                id: 'vie_banca_pausa',
-                name: 'Press Banca con Pausa (1s en pecho)',
-                scheme: '3x6',
-                restLabel: '2 min',
-                restSec: 120,
-                hasDropSet: false,
-                seedPrev: { weight: '67.5', reps: '6, 6, 6' }
-              },
-              {
-                id: 'vie_bulgaras',
-                name: 'Zancadas Búlgaras con Mancuernas',
-                scheme: '3x8 por pierna',
-                restLabel: '90s',
-                restSec: 90,
-                hasDropSet: false,
-                seedPrev: { weight: '16', reps: '8, 8, 8' }
-              },
-              {
-                id: 'vie_jalon_supino',
-                name: 'Jalón Supino en Polea',
-                scheme: '3x10 + DROP-SET',
-                restLabel: '90s',
-                restSec: 90,
-                hasDropSet: true,
-                dropCount: 1,
-                seedPrev: { weight: '55', reps: '10, 10, 10', drop1: '40kg x 9', drop2: '' }
-              },
-              {
-                id: 'vie_cruces_polea',
-                name: 'Cruces en Polea Alta (Pecho)',
-                scheme: '3x12 + DROP-SET',
-                restLabel: '75s',
-                restSec: 75,
-                hasDropSet: true,
-                dropCount: 1,
-                seedPrev: { weight: '15', reps: '12, 12, 12', drop1: '10kg x 12', drop2: '' }
-              },
-              {
-                id: 'vie_pallof',
-                name: 'Pallof Press en Polea (Core anti-rotación)',
-                scheme: '3x12 por lado',
-                restLabel: '60s',
-                restSec: 60,
-                hasDropSet: false,
-                seedPrev: { weight: '15', reps: '12, 12, 12' }
-              }
-            ]
+            id: "vie_inclinado",
+            type: "gym",
+            dropset: false,
+            title: "Press Banca Inclinado con Mancuernas",
+            scheme: "4 series · 8-10 reps · Descanso 2m",
+            defaultLoad: "60",
+            defaultReps: "10, 10, 9, 8",
+            notes: "Base actual 60 kg totales (30 kg c/u). Segundo estímulo semanal de empuje."
           },
           {
-            id: 'vie_run',
-            discipline: 'Running',
-            title: 'Running 3 — Tirada Larga Aeróbica Zona 2',
-            meta: 'Base resistencia maratón · 14-18 km a 4:50-5:15/km',
-            tasks: [
-              '14-18 km continuos en Zona 2 (4:50-5:15/km)',
-              'Mantener cadencia alta (175-180 ppm)'
-            ],
-            metrics: [
-              { key: 'dist', label: 'Distancia (km)', placeholder: 'ej. 16.0 km' },
-              { key: 'pace', label: 'Ritmo Medio /km', placeholder: 'ej. 5:02 /km' },
-              { key: 'time', label: 'Tiempo Total', placeholder: 'ej. 1:20:30' }
-            ]
+            id: "vie_rumano",
+            type: "gym",
+            dropset: false,
+            title: "Peso Muerto Rumano con Mancuernas",
+            scheme: "4 series · 10-12 reps · Descanso 90s",
+            defaultLoad: "55.25",
+            defaultReps: "12, 12, 10, 10",
+            notes: "Base actual 55,25 kg. Bisagra de cadera pura sintiendo tensión en isquios y glúteos."
           },
           {
-            id: 'vie_swim',
-            discipline: 'Natación',
-            title: 'Natación 3 — Fondo Continuo Progresivo',
-            meta: 'Volumen ~1800-2500m · Rumbo a 2500m < 30 min',
-            tasks: [
-              '4 bloques de 400-500m continuos (pausa 45s entre bloques)',
-              'Priorizar deslizamiento y brazada larga sin acelerar patada'
-            ],
-            metrics: [
-              { key: 'dist', label: 'Metros Totales', placeholder: 'ej. 2000m' },
-              { key: 'pace', label: 'Ritmo /100m', placeholder: 'ej. 2:10 /100m' },
-              { key: 'time', label: 'Tiempo Total', placeholder: 'ej. 45 min' }
-            ]
+            id: "vie_prensa",
+            type: "gym",
+            dropset: true,
+            title: "Prensa de Piernas + Extensión de Piernas",
+            scheme: "3 series · 10 reps + DROP-SET en Extensión",
+            defaultLoad: "60",
+            defaultDrop: "45 -> 30",
+            notes: "Base actual 60 kg. Ejecuta drop-set en la última serie de extensión para bombear cuádriceps sin fatiga axial."
+          },
+          {
+            id: "vie_remo_barra",
+            type: "gym",
+            dropset: false,
+            title: "Remo con Barra",
+            scheme: "4 series · 10-12 reps · Descanso 90s",
+            defaultLoad: "35",
+            defaultReps: "12, 12, 12, 12",
+            notes: "Base actual 35 kg. Torso a 45 grados y tracción hacia el ombligo."
+          },
+          {
+            id: "vie_predicador",
+            type: "gym",
+            dropset: false,
+            title: "Curl Predicador con Barra EZ",
+            scheme: "3 series · 12 reps",
+            defaultLoad: "25",
+            defaultReps: "12, 12, 10",
+            notes: "Base actual 25 kg. Recorrido completo sin despegar axilas del soporte."
+          },
+          {
+            id: "vie_frontal_polea",
+            type: "gym",
+            dropset: true,
+            title: "Elevación Frontal a Una Mano Polea Baja",
+            scheme: "3 series · 12 reps + DROP-SET final",
+            defaultLoad: "6",
+            defaultDrop: "4 -> 2",
+            notes: "Base actual 6 kg agarre martillo. Cierra frecuencia 2 de deltoides."
+          },
+          {
+            id: "vie_run3",
+            type: "run",
+            dropset: false,
+            title: "Running Tirada Larga Aeróbica (Zona 2)",
+            scheme: "14 a 18 km · Ritmo conversacional (4:50-5:15/km)",
+            defaultLoad: "15.0 km",
+            defaultReps: "5:00 /km",
+            notes: "Construcción de resistencia aeróbica para maratón manteniendo pulsaciones controladas en Zona 2."
+          },
+          {
+            id: "vie_nat3",
+            type: "swim",
+            dropset: false,
+            title: "Natación 3 — Fondo Continuo Progresivo",
+            scheme: "45-60 min · ~2000-2500m",
+            defaultLoad: "2200m",
+            defaultReps: "2:35 /100m",
+            notes: "4 bloques de 400m a 500m continuos con 45s de pausa, priorizando deslizamiento largo y patada de dos tiempos."
           }
         ]
+      },
+      sabado: {
+        name: "Sábado",
+        subtitle: "Descanso Total — Recuperación Activa Opcional",
+        rest: true,
+        items: []
+      },
+      domingo: {
+        name: "Domingo",
+        subtitle: "Descanso Total — Preparación Semanal",
+        rest: true,
+        items: []
       }
-    ];
-
-    // =========================================================================
-    // 2. APPLICATION STATE & LOCALSTORAGE
-    // =========================================================================
-    let state = {
-      selectedDayId: 'lunes',
-      activeFilter: 'Todo',
-      prevGym: {},     // { exId: { weight, reps, drop1, drop2, notes, date } }
-      prevBlocks: {},  // { blockId: { dist, pace, time, notes, date } }
-      checkedTasks: {},// { taskKey: boolean }
-      history: []      // Array of saved day sessions
     };
 
-    function loadState() {
+    const DAY_KEYS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado', 'domingo'];
+    const DAY_LABELS = ['LUN', 'MAR', 'MIE', 'JUE', 'VIE', 'SAB', 'DOM'];
+
+    let plan = loadStorage(STORAGE_KEY_PLAN, DEFAULT_PLAN);
+    let logs = loadStorage(STORAGE_KEY_LOGS, {});
+    let prevLoads = loadStorage(STORAGE_KEY_PREV, {});
+    let currentDay = getTodayKey();
+    let currentFilter = 'all';
+    let timerInterval = null;
+    let timerSeconds = 90;
+
+    function loadStorage(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          state = {
-            ...state,
-            ...parsed,
-            prevGym: parsed.prevGym || {},
-            prevBlocks: parsed.prevBlocks || {},
-            checkedTasks: parsed.checkedTasks || {},
-            history: Array.isArray(parsed.history) ? parsed.history : []
-          };
-        }
-      } catch (err) {
-        console.error('Error reading localStorage:', err);
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
       }
     }
 
-    function saveState() {
+    function saveStorage(key, val) {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        showToast('Error al guardar localmente');
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        showToast("Error guardando en memoria local");
       }
     }
 
-    // =========================================================================
-    // 3. DAY & FILTER NAVIGATION
-    // =========================================================================
-    function renderDaySelector() {
-      const container = document.getElementById('day-selector');
-      container.innerHTML = PROGRAM_DAYS.map(day => {
-        const isSelected = day.id === state.selectedDayId;
-        return `
-          <button onclick="selectDay('${day.id}')"
-            class="min-h-[48px] rounded-xl border font-mono text-xs font-extrabold transition flex flex-col items-center justify-center ${
-              isSelected
-                ? 'bg-white text-black border-white'
-                : 'bg-surface text-white border-hairline active:bg-elevated'
-            }">
-            <span>${day.short}</span>
-            <span class="text-[9px] font-normal ${isSelected ? 'text-black/75' : 'text-muted'}">
-              ${day.blocks.length} blq
-            </span>
-          </button>
-        `;
-      }).join('');
-
-      const activeDay = PROGRAM_DAYS.find(d => d.id === state.selectedDayId) || PROGRAM_DAYS[0];
-      document.getElementById('active-day-badge').textContent = activeDay.name.toUpperCase();
+    function getTodayKey() {
+      const idx = new Date().getDay(); // 0 = Sun
+      const map = ['domingo', 'lunes', 'martes', 'miercoles', 'jueves', 'viernes', 'sabado'];
+      return map[idx] || 'lunes';
     }
 
-    function selectDay(dayId) {
-      state.selectedDayId = dayId;
-      state.activeFilter = 'Todo';
-      saveState();
-      renderDaySelector();
-      renderDisciplineFilters();
-      renderWorkoutBlocks();
-    }
-
-    function renderDisciplineFilters() {
-      const day = PROGRAM_DAYS.find(d => d.id === state.selectedDayId) || PROGRAM_DAYS[0];
-      const available = ['Todo', ...day.blocks.map(b => b.discipline)];
-      const container = document.getElementById('discipline-filters');
-
-      container.innerHTML = available.map(disc => {
-        const active = state.activeFilter === disc;
+    function renderDayBar() {
+      const bar = document.getElementById('dayBar');
+      bar.innerHTML = DAY_KEYS.map((key, idx) => {
+        const dayObj = plan[key];
+        const hasDone = dayObj && dayObj.items && dayObj.items.some(it => logs[it.id]?.done);
         return `
-          <button onclick="setDisciplineFilter('${disc}')"
-            class="min-h-[40px] px-3.5 rounded-full border text-xs font-bold shrink-0 transition ${
-              active
-                ? 'bg-white text-black border-white'
-                : 'bg-pitch text-muted border-hairline hover:text-white'
-            }">
-            ${disc}
+          <button class="day-btn ${key === currentDay ? 'active' : ''} ${hasDone ? 'has-done' : ''}" onclick="selectDay('${key}')">
+            <span>${DAY_LABELS[idx]}</span>
+            <span class="day-dot"></span>
           </button>
         `;
       }).join('');
     }
 
-    function setDisciplineFilter(disc) {
-      state.activeFilter = disc;
-      saveState();
-      renderDisciplineFilters();
-      renderWorkoutBlocks();
+    function selectDay(dayKey) {
+      currentDay = dayKey;
+      renderDayBar();
+      renderMain();
     }
 
-    // =========================================================================
-    // 4. WORKOUT CARDS RENDERING (GYM, PLYO/FLEX 35M, RUNNING, SWIMMING)
-    // =========================================================================
-    function renderWorkoutBlocks() {
-      const day = PROGRAM_DAYS.find(d => d.id === state.selectedDayId) || PROGRAM_DAYS[0];
-      const container = document.getElementById('workout-container');
+    function setFilter(filter) {
+      currentFilter = filter;
+      document.querySelectorAll('.filter-chip').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === filter);
+      });
+      renderMain();
+    }
 
-      const visibleBlocks = state.activeFilter === 'Todo'
-        ? day.blocks
-        : day.blocks.filter(b => b.discipline === state.activeFilter);
+    function renderMain() {
+      const main = document.getElementById('mainContent');
+      const day = plan[currentDay];
+      if (!day) return;
 
       let html = `
-        <div class="border-b border-hairline pb-3">
-          <h2 class="text-xl font-black tracking-tight text-white">${day.name}</h2>
-          <p class="text-xs font-mono text-muted mt-0.5">${day.subtitle}</p>
+        <div class="day-header">
+          <div class="day-title">${day.name}</div>
+          <div class="day-subtitle">${day.subtitle}</div>
         </div>
       `;
 
-      visibleBlocks.forEach(block => {
-        if (block.discipline === 'Gym') {
-          html += renderGymBlock(block);
-        } else if (block.discipline === 'Pliometría 35m') {
-          html += renderPlyoBlock(block);
-        } else {
-          html += renderEnduranceBlock(block);
-        }
-      });
-
-      container.innerHTML = html;
-    }
-
-    function renderGymBlock(block) {
-      const cards = block.exercises.map(ex => {
-        const stored = state.prevGym[ex.id];
-        const prev = stored || ex.seedPrev;
-        const isSeeded = !stored;
-
-        let prevSummary = `${prev.weight} kg × ${prev.reps}`;
-        if (ex.hasDropSet && (prev.drop1 || prev.drop2)) {
-          const drops = [prev.drop1, prev.drop2].filter(Boolean).join(' → ');
-          prevSummary += ` · DS: ${drops}`;
-        }
-
-        return `
-          <article class="p-4 rounded-2xl border border-hairline bg-surface space-y-3.5">
-            <!-- Exercise Header -->
-            <div class="flex items-start justify-between gap-2">
-              <div class="space-y-0.5">
-                <div class="flex items-center gap-2 flex-wrap">
-                  <h4 class="text-sm font-extrabold text-white leading-snug">${ex.name}</h4>
-                  ${ex.hasDropSet ? `<span class="px-2 py-0.5 rounded border border-white text-[10px] font-mono font-extrabold uppercase text-white">DROP-SET</span>` : ''}
-                </div>
-                <p class="text-xs font-mono text-muted">${ex.scheme}</p>
-              </div>
-
-              <!-- Compact Inline Rest Timer Trigger -->
-              <button onclick="startRestTimer(${ex.restSec})"
-                class="min-h-[36px] px-2.5 rounded-lg border border-hairline bg-pitch text-white font-mono text-[11px] font-bold shrink-0 active:bg-white active:text-black transition">
-                ⏱ ${ex.restLabel}
-              </button>
-            </div>
-
-            <!-- PROMINENT MONOCHROME PREVIOUS LOAD BADGE -->
-            <div class="px-3 py-2.5 rounded-xl bg-pitch border border-white/25 flex items-center justify-between gap-2">
-              <span class="text-[11px] font-mono font-extrabold uppercase tracking-wider text-white shrink-0">
-                ANTERIOR${isSeeded ? ' (BASE)' : ''}:
-              </span>
-              <span class="font-mono text-xs font-bold text-white text-right break-words">
-                ${escapeHtml(prevSummary)}
-              </span>
-            </div>
-
-            <!-- Primary Weight & Reps Inputs -->
-            <div class="grid grid-cols-12 gap-2">
-              <div class="col-span-6">
-                <label class="block text-[11px] font-mono text-muted mb-1">Carga Hoy (kg)</label>
-                <div class="flex items-center gap-1">
-                  <input type="number" step="0.5" inputmode="decimal" id="gym-w-${ex.id}"
-                    placeholder="${escapeHtml(prev.weight)}"
-                    class="w-full min-h-[44px] px-3 rounded-xl bg-pitch border border-hairline text-white font-mono font-bold focus:outline-none focus:border-white" />
-                  <button type="button" onclick="incrementWeight('gym-w-${ex.id}', '${escapeHtml(prev.weight)}', 2.5)"
-                    class="min-h-[44px] px-2.5 rounded-xl border border-hairline bg-elevated text-white font-mono text-[11px] font-bold shrink-0 active:bg-white active:text-black">
-                    +2.5
-                  </button>
-                </div>
-              </div>
-
-              <div class="col-span-6">
-                <label class="block text-[11px] font-mono text-muted mb-1">Reps / Notas</label>
-                <input type="text" id="gym-r-${ex.id}"
-                  placeholder="${escapeHtml(prev.reps)}"
-                  class="w-full min-h-[44px] px-3 rounded-xl bg-pitch border border-hairline text-white font-mono font-bold focus:outline-none focus:border-white" />
-              </div>
-            </div>
-
-            <!-- Dedicated Drop-Set Inputs for Cable Exercises -->
-            ${ex.hasDropSet ? `
-              <div class="pt-1 border-t border-hairline space-y-2">
-                <span class="block text-[11px] font-mono font-bold uppercase tracking-wider text-white">
-                  Descarga Drop-Set en Polea
-                </span>
-                <div class="grid ${ex.dropCount === 2 ? 'grid-cols-2' : 'grid-cols-1'} gap-2">
-                  <div>
-                    <label class="block text-[10px] font-mono text-muted mb-1">Drop 1 (kg × reps)</label>
-                    <input type="text" id="gym-d1-${ex.id}"
-                      placeholder="${escapeHtml(prev.drop1 || 'ej. 45kg x 8')}"
-                      class="w-full min-h-[44px] px-3 rounded-xl bg-pitch border border-hairline text-white font-mono text-xs focus:outline-none focus:border-white" />
-                  </div>
-                  ${ex.dropCount === 2 ? `
-                    <div>
-                      <label class="block text-[10px] font-mono text-muted mb-1">Drop 2 (kg × reps)</label>
-                      <input type="text" id="gym-d2-${ex.id}"
-                        placeholder="${escapeHtml(prev.drop2 || 'ej. 35kg x 10')}"
-                        class="w-full min-h-[44px] px-3 rounded-xl bg-pitch border border-hairline text-white font-mono text-xs focus:outline-none focus:border-white" />
-                    </div>
-                  ` : ''}
-                </div>
-              </div>
-            ` : ''}
-          </article>
+      if (day.rest) {
+        html += `
+          <div class="rest-card">
+            <h3>Fin de Semana Libre</h3>
+            <p>Sin sesiones programadas. Prioriza sueño, hidratación y recuperación muscular.</p>
+          </div>
         `;
-      }).join('');
-
-      return `
-        <div class="space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <span class="inline-block px-2 py-0.5 rounded bg-white text-black font-mono text-[10px] font-black uppercase mb-1">GYM</span>
-              <h3 class="text-base font-extrabold text-white">${block.title}</h3>
-              <p class="text-xs text-muted">${block.meta}</p>
-            </div>
-          </div>
-          <div class="space-y-3">${cards}</div>
-        </div>
-      `;
-    }
-
-    function renderPlyoBlock(block) {
-      const prev = state.prevBlocks[block.id];
-
-      const subBlocksHtml = block.subBlocks.map((sb, sIdx) => `
-        <div class="p-3.5 rounded-xl bg-pitch border border-hairline space-y-2.5">
-          <h4 class="text-xs font-extrabold uppercase tracking-wider text-white border-b border-hairline pb-1.5">
-            ${sb.heading}
-          </h4>
-          <div class="space-y-2">
-            ${sb.items.map((item, iIdx) => {
-              const taskKey = `${block.id}_${sIdx}_${iIdx}`;
-              const checked = !!state.checkedTasks[taskKey];
-              return `
-                <label class="flex items-start gap-3 min-h-[36px] cursor-pointer select-none">
-                  <input type="checkbox" class="mono-check mt-0.5" ${checked ? 'checked' : ''}
-                    onchange="toggleTask('${taskKey}', this.checked)" />
-                  <span class="text-xs leading-relaxed ${checked ? 'line-through text-muted' : 'text-subtle'}">
-                    ${item}
-                  </span>
-                </label>
-              `;
-            }).join('')}
-          </div>
-        </div>
-      `).join('');
-
-      return `
-        <article class="p-4 rounded-2xl border border-hairline bg-surface space-y-4">
-          <div>
-            <span class="inline-block px-2 py-0.5 rounded border border-white text-white font-mono text-[10px] font-black uppercase mb-1">
-              PLIOMETRÍA & FLEXIBILIDAD · 35 MIN
-            </span>
-            <h3 class="text-base font-extrabold text-white">${block.title}</h3>
-            <p class="text-xs text-muted">${block.meta}</p>
-          </div>
-
-          ${prev ? `
-            <div class="px-3 py-2 rounded-xl bg-pitch border border-white/25 flex items-center justify-between text-xs font-mono">
-              <span class="font-bold text-white">ANTERIOR (${prev.date}):</span>
-              <span class="text-subtle">${escapeHtml([prev.time, prev.notes].filter(Boolean).join(' · '))}</span>
-            </div>
-          ` : ''}
-
-          <div class="space-y-2.5">${subBlocksHtml}</div>
-
-          <div class="grid grid-cols-2 gap-2 pt-1">
-            ${block.metrics.map(m => `
-              <div>
-                <label class="block text-[11px] font-mono text-muted mb-1">${m.label}</label>
-                <input type="text" id="blk-${block.id}-${m.key}" placeholder="${m.placeholder}"
-                  class="w-full min-h-[44px] px-3 rounded-xl bg-pitch border border-hairline text-white font-mono text-xs focus:outline-none focus:border-white" />
-              </div>
-            `).join('')}
-          </div>
-        </article>
-      `;
-    }
-
-    function renderEnduranceBlock(block) {
-      const prev = state.prevBlocks[block.id];
-      const badgeLabel = block.discipline.toUpperCase();
-
-      return `
-        <article class="p-4 rounded-2xl border border-hairline bg-surface space-y-4">
-          <div>
-            <span class="inline-block px-2 py-0.5 rounded bg-white text-black font-mono text-[10px] font-black uppercase mb-1">
-              ${badgeLabel}
-            </span>
-            <h3 class="text-base font-extrabold text-white">${block.title}</h3>
-            <p class="text-xs text-muted">${block.meta}</p>
-          </div>
-
-          ${prev ? `
-            <div class="px-3 py-2 rounded-xl bg-pitch border border-white/25 flex items-center justify-between text-xs font-mono">
-              <span class="font-bold text-white">ANTERIOR (${prev.date}):</span>
-              <span class="text-subtle">${escapeHtml([prev.dist, prev.pace, prev.time].filter(Boolean).join(' · '))}</span>
-            </div>
-          ` : ''}
-
-          <div class="p-3.5 rounded-xl bg-pitch border border-hairline space-y-2.5">
-            ${block.tasks.map((task, idx) => {
-              const taskKey = `${block.id}_t_${idx}`;
-              const checked = !!state.checkedTasks[taskKey];
-              return `
-                <label class="flex items-start gap-3 min-h-[36px] cursor-pointer select-none">
-                  <input type="checkbox" class="mono-check mt-0.5" ${checked ? 'checked' : ''}
-                    onchange="toggleTask('${taskKey}', this.checked)" />
-                  <span class="text-xs leading-relaxed ${checked ? 'line-through text-muted' : 'text-subtle'}">
-                    ${task}
-                  </span>
-                </label>
-              `;
-            }).join('')}
-          </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            ${block.metrics.map(m => `
-              <div>
-                <label class="block text-[10px] font-mono text-muted mb-1 truncate">${m.label}</label>
-                <input type="text" id="blk-${block.id}-${m.key}" placeholder="${m.placeholder}"
-                  class="w-full min-h-[44px] px-2.5 rounded-xl bg-pitch border border-hairline text-white font-mono text-xs focus:outline-none focus:border-white" />
-              </div>
-            `).join('')}
-          </div>
-        </article>
-      `;
-    }
-
-    // =========================================================================
-    // 5. INTERACTIONS: +2.5KG HELPER, CHECKBOXES, SAVING SESSION
-    // =========================================================================
-    function incrementWeight(inputId, fallbackVal, step) {
-      const input = document.getElementById(inputId);
-      if (!input) return;
-      const currentVal = parseFloat(input.value);
-      const baseVal = !isNaN(currentVal) ? currentVal : (parseFloat(fallbackVal) || 0);
-      const nextVal = Math.round((baseVal + step) * 10) / 10;
-      input.value = nextVal;
-    }
-
-    function toggleTask(taskKey, isChecked) {
-      state.checkedTasks[taskKey] = isChecked;
-      saveState();
-      renderWorkoutBlocks();
-    }
-
-    function getShortDate() {
-      const now = new Date();
-      return now.toLocaleDateString('es-UY', { day: '2-digit', month: '2-digit' });
-    }
-
-    function saveFullDaySession() {
-      const day = PROGRAM_DAYS.find(d => d.id === state.selectedDayId) || PROGRAM_DAYS[0];
-      const dateShort = getShortDate();
-      const timestamp = new Date().toLocaleString('es-UY', {
-        day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit'
-      });
-
-      const sessionSummaryLines = [];
-
-      day.blocks.forEach(block => {
-        if (block.discipline === 'Gym') {
-          block.exercises.forEach(ex => {
-            const wEl = document.getElementById(`gym-w-${ex.id}`);
-            const rEl = document.getElementById(`gym-r-${ex.id}`);
-            const d1El = document.getElementById(`gym-d1-${ex.id}`);
-            const d2El = document.getElementById(`gym-d2-${ex.id}`);
-
-            const w = wEl ? wEl.value.trim() : '';
-            const r = rEl ? rEl.value.trim() : '';
-            const d1 = d1El ? d1El.value.trim() : '';
-            const d2 = d2El ? d2El.value.trim() : '';
-
-            if (w || r || d1 || d2) {
-              const currentPrev = state.prevGym[ex.id] || ex.seedPrev;
-              const updated = {
-                weight: w || currentPrev.weight,
-                reps: r || currentPrev.reps,
-                drop1: d1 || currentPrev.drop1 || '',
-                drop2: d2 || currentPrev.drop2 || '',
-                date: dateShort
-              };
-              state.prevGym[ex.id] = updated;
-
-              let line = `[GYM] ${ex.name}: ${updated.weight}kg × ${updated.reps}`;
-              const drops = [updated.drop1, updated.drop2].filter(Boolean).join(' → ');
-              if (drops) line += ` (DS: ${drops})`;
-              sessionSummaryLines.push(line);
-            }
-          });
-        } else {
-          // Endurance or Plyometrics block metrics
-          const captured = {};
-          let hasAnyMetric = false;
-
-          block.metrics.forEach(m => {
-            const el = document.getElementById(`blk-${block.id}-${m.key}`);
-            const val = el ? el.value.trim() : '';
-            if (val) {
-              captured[m.key] = val;
-              hasAnyMetric = true;
-            }
-          });
-
-          // Also check if tasks were checked
-          let checkedCount = 0;
-          if (block.tasks) {
-            block.tasks.forEach((_, idx) => {
-              if (state.checkedTasks[`${block.id}_t_${idx}`]) checkedCount++;
-            });
-          }
-          if (block.subBlocks) {
-            block.subBlocks.forEach((sb, sIdx) => {
-              sb.items.forEach((_, iIdx) => {
-                if (state.checkedTasks[`${block.id}_${sIdx}_${iIdx}`]) checkedCount++;
-              });
-            });
-          }
-
-          if (hasAnyMetric || checkedCount > 0) {
-            const prevObj = state.prevBlocks[block.id] || {};
-            const merged = {
-              ...prevObj,
-              ...captured,
-              date: dateShort
-            };
-            if (hasAnyMetric) {
-              state.prevBlocks[block.id] = merged;
-            }
-            const metricParts = Object.values(captured).join(' · ');
-            sessionSummaryLines.push(
-              `[${block.discipline.toUpperCase()}] ${block.title}: ${metricParts || `${checkedCount} ítems completados`}`
-            );
-          }
-        }
-      });
-
-      if (sessionSummaryLines.length === 0) {
-        showToast('Ingresa al menos una carga, tiempo o marca un ejercicio.');
+        main.innerHTML = html;
         return;
       }
 
-      state.history.unshift({
-        id: Date.now(),
-        dayName: day.name,
-        timestamp,
-        lines: sessionSummaryLines
-      });
+      const filtered = day.items.filter(item => currentFilter === 'all' || item.type === currentFilter);
 
-      saveState();
-      renderWorkoutBlocks();
-      showToast(`Sesión de ${day.name} guardada`);
-    }
-
-    // =========================================================================
-    // 6. GEMINI SYNC REPORT GENERATOR
-    // =========================================================================
-    function copyGeminiReport() {
-      let out = `HYBRID // 2027 — REPORTE DE ENTRENAMIENTO\n`;
-      out += `Fecha: ${new Date().toLocaleDateString('es-UY')}\n`;
-      out += `----------------------------------------\n\n`;
-
-      out += `1. CARGAS ACTUALES EN GIMNASIO (FRECUENCIA 2-3):\n`;
-      PROGRAM_DAYS.forEach(day => {
-        const gymBlock = day.blocks.find(b => b.discipline === 'Gym');
-        if (!gymBlock) return;
-        out += `\n[${day.name.toUpperCase()} — ${gymBlock.title}]\n`;
-        gymBlock.exercises.forEach(ex => {
-          const stored = state.prevGym[ex.id];
-          const data = stored || ex.seedPrev;
-          const tag = stored ? `reg. ${stored.date}` : 'base inicial';
-          let line = `• ${ex.name}: ${data.weight} kg × ${data.reps} (${tag})`;
-          const drops = [data.drop1, data.drop2].filter(Boolean).join(' -> ');
-          if (drops) line += ` | Drop-Set: ${drops}`;
-          out += `${line}\n`;
-        });
-      });
-
-      out += `\n2. REGISTROS DE RUNNING, NATACIÓN Y PLIOMETRÍA 35M:\n`;
-      let hasCardioLogs = false;
-      PROGRAM_DAYS.forEach(day => {
-        day.blocks.forEach(b => {
-          if (b.discipline !== 'Gym' && state.prevBlocks[b.id]) {
-            hasCardioLogs = true;
-            const p = state.prevBlocks[b.id];
-            const vals = [p.dist, p.pace, p.time, p.notes].filter(Boolean).join(' | ');
-            out += `• ${day.name} (${b.discipline}): ${vals} [${p.date}]\n`;
-          }
-        });
-      });
-      if (!hasCardioLogs) {
-        out += `• Sin registros recientes cargados aún.\n`;
+      if (filtered.length === 0) {
+        html += `
+          <div class="rest-card">
+            <h3>Sin bloques en este filtro</h3>
+            <p>Selecciona "Todo" para ver las sesiones programadas de ${day.name}.</p>
+          </div>
+        `;
+        main.innerHTML = html;
+        return;
       }
 
-      if (state.history.length > 0) {
-        out += `\n3. ÚLTIMAS SESIONES GUARDADAS:\n`;
-        state.history.slice(0, 4).forEach(h => {
-          out += `* ${h.dayName} (${h.timestamp}):\n`;
-          h.lines.forEach(l => {
-            out += `  - ${l}\n`;
-          });
-        });
-      }
+      filtered.forEach(item => {
+        const entry = logs[item.id] || {};
+        const prev = prevLoads[item.id] || {};
+        const isDone = !!entry.done;
 
-      out += `\nCoach: Analiza mis cargas, drop-sets y ritmos actuales y dime qué ajustes aplicar para la próxima sesión.`;
+        const valLoad = entry.load !== undefined ? entry.load : (prev.load || item.defaultLoad || '');
+        const valReps = entry.reps !== undefined ? entry.reps : (prev.reps || item.defaultReps || '');
+        const valDrop = entry.drop !== undefined ? entry.drop : (prev.drop || item.defaultDrop || '');
 
-      copyToClipboard(out);
+        const prevText = prev.load
+          ? `${prev.load}${item.type === 'gym' ? ' kg' : ''} ${prev.reps ? '· ' + prev.reps : ''} ${prev.drop ? '(Drop: ' + prev.drop + ')' : ''}`
+          : `Base: ${item.defaultLoad}${item.type === 'gym' ? ' kg' : ''}`;
 
-      const labelEl = document.getElementById('copy-gemini-label');
-      labelEl.textContent = 'Copiado ✓';
-      showToast('Copiado al portapapeles para Gemini');
-      setTimeout(() => {
-        labelEl.textContent = 'Copiar p/ Gemini';
-      }, 2200);
+        const typeLabel = {
+          gym: 'GYM',
+          plyo: 'PLIO + FLEX',
+          run: 'RUNNING',
+          swim: 'NATACIÓN'
+        }[item.type] || item.type.toUpperCase();
+
+        const loadLabel = item.type === 'gym' ? 'Carga Actual (kg)' : (item.type === 'run' ? 'Distancia / Vol' : (item.type === 'swim' ? 'Metros Totales' : 'Duración'));
+        const repLabel = item.type === 'gym' ? 'Series x Reps' : (item.type === 'run' ? 'Ritmo (/km)' : (item.type === 'swim' ? 'Ritmo (/100m)' : 'Estado'));
+
+        html += `
+          <article class="card ${isDone ? 'completed' : ''}" id="card_${item.id}">
+            <div class="card-top">
+              <div>
+                <div class="tag-row">
+                  <span class="tag">${typeLabel}</span>
+                  ${item.dropset ? '<span class="tag dropset">DROP-SET</span>' : ''}
+                </div>
+                <div class="card-title">${item.title}</div>
+                <div class="card-scheme">${item.scheme}</div>
+              </div>
+              <button class="check-btn" onclick="toggleDone('${item.id}')" aria-label="Completar">${isDone ? '✓' : '○'}</button>
+            </div>
+
+            <div class="prev-box">
+              <span class="prev-label">ANTERIOR</span>
+              <span class="prev-val">${prevText}</span>
+            </div>
+
+            <div class="inputs-grid ${item.dropset ? '' : ''}">
+              <div class="input-group">
+                <label>${loadLabel}</label>
+                <div class="input-row">
+                  <input type="text" value="${valLoad}" onchange="updateField('${item.id}', 'load', this.value)" />
+                  ${item.type === 'gym' ? `<button class="btn-step" onclick="incrementLoad('${item.id}', 2.5)">+2.5</button>` : ''}
+                </div>
+              </div>
+              <div class="input-group">
+                <label>${repLabel}</label>
+                <input type="text" value="${valReps}" onchange="updateField('${item.id}', 'reps', this.value)" />
+              </div>
+            </div>
+
+            ${item.dropset ? `
+              <div class="inputs-grid single" style="margin-top:8px;">
+                <div class="input-group">
+                  <label>Descarga Drop-Set (kg)</label>
+                  <input type="text" value="${valDrop}" placeholder="Ej. 18 -> 12" onchange="updateField('${item.id}', 'drop', this.value)" />
+                </div>
+              </div>
+            ` : ''}
+
+            ${item.notes ? `<div class="notes-text">${item.notes}</div>` : ''}
+          </article>
+        `;
+      });
+
+      main.innerHTML = html;
     }
 
-    function copyToClipboard(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.focus();
-      ta.select();
-      try {
+    function updateField(id, field, value) {
+      if (!logs[id]) logs[id] = {};
+      logs[id][field] = value;
+      saveStorage(STORAGE_KEY_LOGS, logs);
+    }
+
+    function incrementLoad(id, delta) {
+      const item = findItem(id);
+      const currentVal = logs[id]?.load !== undefined ? logs[id].load : (prevLoads[id]?.load || item?.defaultLoad || '0');
+      const num = parseFloat(String(currentVal).replace(',', '.'));
+      if (!isNaN(num)) {
+        const next = (num + delta).toFixed(num % 1 === 0 && delta % 1 === 0 ? 0 : 2).replace(/\.00$/, '');
+        updateField(id, 'load', next);
+        renderMain();
+      }
+    }
+
+    function toggleDone(id) {
+      if (!logs[id]) logs[id] = {};
+      logs[id].done = !logs[id].done;
+      saveStorage(STORAGE_KEY_LOGS, logs);
+      renderDayBar();
+      renderMain();
+    }
+
+    function findItem(id) {
+      for (const k of DAY_KEYS) {
+        const found = plan[k].items.find(it => it.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function saveSessionToHistory() {
+      const day = plan[currentDay];
+      if (!day || day.rest) {
+        showToast("Día de descanso");
+        return;
+      }
+      let updatedCount = 0;
+      day.items.forEach(item => {
+        const entry = logs[item.id] || {};
+        const load = entry.load !== undefined ? entry.load : (prevLoads[item.id]?.load || item.defaultLoad);
+        const reps = entry.reps !== undefined ? entry.reps : (prevLoads[item.id]?.reps || item.defaultReps);
+        const drop = entry.drop !== undefined ? entry.drop : (prevLoads[item.id]?.drop || item.defaultDrop);
+        prevLoads[item.id] = { load, reps, drop, date: new Date().toLocaleDateString('es-UY') };
+        updatedCount++;
+      });
+      saveStorage(STORAGE_KEY_PREV, prevLoads);
+      renderMain();
+      showToast(`Guardado (${updatedCount} bloques)`);
+    }
+
+    function copyReportForGemini() {
+      const lines = [`REPORTE ALZA 2027 — ${new Date().toLocaleDateString('es-UY')}`, ''];
+      DAY_KEYS.forEach(k => {
+        const day = plan[k];
+        if (day.rest) return;
+        lines.push(`=== ${day.name.toUpperCase()} ===`);
+        day.items.forEach(it => {
+          const cur = logs[it.id] || {};
+          const prev = prevLoads[it.id] || {};
+          const load = cur.load || prev.load || it.defaultLoad || '-';
+          const reps = cur.reps || prev.reps || it.defaultReps || '-';
+          const drop = cur.drop || prev.drop || it.defaultDrop || '';
+          const status = cur.done ? '[HECHO]' : '[PEND]';
+          lines.push(`${status} ${it.title}: ${load}${it.type === 'gym' ? 'kg' : ''} | ${reps}${drop ? ' | Drop: ' + drop : ''}`);
+        });
+        lines.push('');
+      });
+
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Reporte copiado para Gemini"));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
         document.execCommand('copy');
-      } catch (e) {
-        console.error('Copy failed', e);
+        document.body.removeChild(ta);
+        showToast("Reporte copiado para Gemini");
       }
-      document.body.removeChild(ta);
     }
 
-    // =========================================================================
-    // 7. REST TIMER LOGIC
-    // =========================================================================
-    let timerRef = null;
-    let secondsLeft = 0;
+    /* Timer */
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
 
-    function startRestTimer(seconds) {
-      stopRestTimer(true);
-      secondsLeft = seconds;
-      renderTimer();
-      document.getElementById('timer-label').textContent = 'Descansando...';
-      document.getElementById('btn-stop-timer').classList.remove('hidden');
-
-      timerRef = setInterval(() => {
-        secondsLeft--;
-        renderTimer();
-        if (secondsLeft <= 0) {
-          stopRestTimer(true);
-          document.getElementById('timer-label').textContent = '¡TIEMPO CUMPLIDO!';
-          showToast('Descanso terminado · Siguiente serie');
+    function startTimer(sec) {
+      stopTimer();
+      timerSeconds = sec;
+      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) {
+          stopTimer();
+          document.getElementById('timerDisplay').textContent = "00:00";
+          showToast("Descanso terminado");
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        } else {
+          document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
         }
       }, 1000);
     }
 
-    function stopRestTimer(keepLabel = false) {
-      if (timerRef) {
-        clearInterval(timerRef);
-        timerRef = null;
-      }
-      secondsLeft = 0;
-      renderTimer();
-      document.getElementById('btn-stop-timer').classList.add('hidden');
-      if (!keepLabel) {
-        document.getElementById('timer-label').textContent = 'Cronómetro descanso';
-      }
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
     }
 
-    function renderTimer() {
-      const m = Math.floor(secondsLeft / 60);
-      const s = secondsLeft % 60;
-      document.getElementById('timer-readout').textContent =
-        `${m < 10 ? '0' : ''}${m}:${s < 10 ? '0' : ''}${s}`;
+    /* JSON Modal */
+    function openJsonModal() {
+      document.getElementById('jsonTextarea').value = '';
+      document.getElementById('jsonModal').classList.add('open');
     }
 
-    // =========================================================================
-    // 8. HISTORY MODAL & BACKUP CONTROLS
-    // =========================================================================
-    function openHistoryModal() {
-      renderHistoryList();
-      document.getElementById('json-backup-box').value = JSON.stringify(state, null, 2);
-      document.getElementById('history-modal').classList.remove('hidden');
+    function closeJsonModal() {
+      document.getElementById('jsonModal').classList.remove('open');
     }
 
-    function closeHistoryModal() {
-      document.getElementById('history-modal').classList.add('hidden');
-      cancelClearHistory();
+    function exportBackupJson() {
+      const backup = { plan, prevLoads, logs };
+      const str = JSON.stringify(backup, null, 2);
+      document.getElementById('jsonTextarea').value = str;
+      if (navigator.clipboard) navigator.clipboard.writeText(str);
+      showToast("Respaldo JSON copiado");
     }
 
-    function renderHistoryList() {
-      const container = document.getElementById('history-items-list');
-      if (state.history.length === 0) {
-        container.innerHTML = `
-          <div class="p-6 rounded-2xl border border-hairline bg-surface text-center space-y-1">
-            <p class="text-xs font-bold text-white">Sin sesiones guardadas todavía</p>
-            <p class="text-[11px] font-mono text-muted">Usa "Guardar Sesión del Día" al terminar tu entrenamiento.</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = state.history.map(entry => `
-        <div class="p-3.5 rounded-2xl border border-hairline bg-surface space-y-2">
-          <div class="flex items-center justify-between border-b border-hairline pb-1.5">
-            <span class="text-xs font-extrabold uppercase text-white">${escapeHtml(entry.dayName)}</span>
-            <span class="text-[11px] font-mono text-muted">${escapeHtml(entry.timestamp)}</span>
-          </div>
-          <ul class="space-y-1">
-            ${entry.lines.map(l => `<li class="text-xs font-mono text-subtle leading-relaxed">• ${escapeHtml(l)}</li>`).join('')}
-          </ul>
-        </div>
-      `).join('');
-    }
-
-    function toggleBackupEditor() {
-      const box = document.getElementById('backup-editor');
-      box.classList.toggle('hidden');
-      if (!box.classList.contains('hidden')) {
-        document.getElementById('json-backup-box').value = JSON.stringify(state, null, 2);
-      }
-    }
-
-    function copyBackupJson() {
-      const val = document.getElementById('json-backup-box').value;
-      copyToClipboard(val);
-      showToast('Respaldo JSON copiado');
-    }
-
-    function restoreBackupJson() {
+    function importPlanJson() {
+      const raw = document.getElementById('jsonTextarea').value.trim();
+      if (!raw) return;
       try {
-        const parsed = JSON.parse(document.getElementById('json-backup-box').value.trim());
-        if (parsed && typeof parsed === 'object') {
-          state = {
-            ...state,
-            ...parsed
-          };
-          saveState();
-          renderDaySelector();
-          renderDisciplineFilters();
-          renderWorkoutBlocks();
-          renderHistoryList();
-          showToast('Datos restaurados');
+        const parsed = JSON.parse(raw);
+        if (parsed.plan) {
+          plan = parsed.plan;
+          if (parsed.prevLoads) prevLoads = parsed.prevLoads;
+          if (parsed.logs) logs = parsed.logs;
+        } else if (parsed.lunes) {
+          plan = parsed;
+        } else {
+          throw new Error("Formato inválido");
         }
+        saveStorage(STORAGE_KEY_PLAN, plan);
+        saveStorage(STORAGE_KEY_PREV, prevLoads);
+        saveStorage(STORAGE_KEY_LOGS, logs);
+        closeJsonModal();
+        renderDayBar();
+        renderMain();
+        showToast("Plan actualizado correctamente");
       } catch (e) {
-        showToast('JSON inválido');
+        showToast("Error: JSON inválido");
       }
     }
 
-    function requestClearHistory() {
-      document.getElementById('clear-confirm-box').classList.remove('hidden');
-    }
-
-    function cancelClearHistory() {
-      document.getElementById('clear-confirm-box').classList.add('hidden');
-    }
-
-    function confirmClearHistory() {
-      state.history = [];
-      saveState();
-      cancelClearHistory();
-      renderHistoryList();
-      showToast('Historial eliminado');
-    }
-
-    // =========================================================================
-    // 9. UTILITIES & BOOTSTRAP
-    // =========================================================================
-    let toastTimeout = null;
     function showToast(msg) {
-      const toast = document.getElementById('toast');
-      document.getElementById('toast-text').textContent = msg;
-      toast.classList.remove('hidden');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        toast.classList.add('hidden');
-      }, 2400);
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._to);
+      t._to = setTimeout(() => { t.style.display = 'none'; }, 2400);
     }
 
-    function escapeHtml(str) {
-      if (str === null || str === undefined) return '';
-      return String(str).replace(/[&<>"']/g, ch => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[ch]));
-    }
-
-    window.addEventListener('DOMContentLoaded', () => {
-      loadState();
-      renderDaySelector();
-      renderDisciplineFilters();
-      renderWorkoutBlocks();
-    });
+    // Init
+    renderDayBar();
+    renderMain();
   </script>
 </body>
 </html>
