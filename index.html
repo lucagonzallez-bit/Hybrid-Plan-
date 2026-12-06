@@ -947,4 +947,420 @@
         items: [
           {
             id: "vie_banca_prio",
-            type: "
+            type: "gym",
+            visual: "bench",
+            priority: true,
+            dropset: false,
+            title: "Press Banca Plano con Barra (Prioridad del Día)",
+            scheme: "4 series · 4-6 reps · Descanso 2m30",
+            defaultLoad: "85",
+            defaultReps: "5, 5, 5, 4",
+            notes: "Prioridad del viernes rumbo a los 100 kg. Pausa firme en el pecho y subida explosiva."
+          },
+          {
+            id: "vie_remo_barra",
+            type: "gym",
+            visual: "barbellrow",
+            dropset: false,
+            title: "Remo con Barra",
+            scheme: "4 series · 12 reps · Descanso 90s",
+            defaultLoad: "35",
+            defaultReps: "12, 12, 12, 12",
+            notes: "Base actual 35 kg. Cierra frecuencia 2 de tracción horizontal."
+          },
+          {
+            id: "vie_rumano",
+            type: "gym",
+            visual: "deadlift",
+            dropset: false,
+            title: "Peso Muerto Rumano con Mancuernas",
+            scheme: "4 series · 12 reps · Descanso 90s",
+            defaultLoad: "55.25",
+            defaultReps: "12, 12, 12, 12",
+            notes: "Base actual 55,25 kg. Bisagra de cadera controlada."
+          },
+          {
+            id: "vie_ext_piernas",
+            type: "gym",
+            visual: "legext",
+            dropset: true,
+            title: "Extensión de Piernas + Flexión Tumbado",
+            scheme: "4 series · 10-12 reps + DROP-SET en Extensión",
+            defaultLoad: "60 / 30",
+            defaultDrop: "45 -> 30",
+            notes: "Base actual 60 kg en extensión y 30 kg en femoral tumbado. Completa frecuencia 2 de pierna."
+          },
+          {
+            id: "vie_elev_front",
+            type: "gym",
+            visual: "lateral",
+            dropset: true,
+            title: "Elevación Frontal a Una Mano Polea Baja, Martillo",
+            scheme: "4 series · 12 reps + DROP-SET final",
+            defaultLoad: "6",
+            defaultDrop: "4 -> 2",
+            notes: "Base actual 6 kg. Cierra frecuencia 2 de deltoides."
+          },
+          {
+            id: "vie_curl_martillo",
+            type: "gym",
+            visual: "biceps",
+            dropset: true,
+            title: "Curl Martillo Mancuernas + Curl en Polea Baja",
+            scheme: "4 series · 12 reps + DROP-SET en Polea",
+            defaultLoad: "10 / 25",
+            defaultDrop: "18 -> 12",
+            notes: "Base actual 10 kg en martillo y 25 kg en polea baja. Cierra frecuencia 2 de brazos."
+          },
+          {
+            id: "vie_run3",
+            type: "run",
+            visual: "run",
+            dropset: false,
+            title: "Running Tirada Larga Suave (Zona 2)",
+            scheme: "14 a 18 km · Ritmo cómodo (4:50-5:15/km)",
+            defaultLoad: "15.0 km",
+            defaultReps: "5:00 /km",
+            notes: "Ritmo en el que puedas hablar sin agitarte para construir resistencia de maratón."
+          },
+          {
+            id: "vie_nat3",
+            type: "swim",
+            visual: "swim",
+            dropset: false,
+            title: "Natación 3 — Fondo Continuo (Sin Apuro)",
+            scheme: "45-55 min · ~2000-2500m",
+            defaultLoad: "2200m",
+            defaultReps: "2:35 /100m",
+            notes: "Nada 4 bloques seguidos de 400m a 500m con 45s de descanso entre bloques. Concéntrate en dar brazadas largas, estirar bien adelante y patear suave para no cansarte."
+          }
+        ]
+      }
+    };
+
+    const DAY_KEYS = ['lunes', 'martes', 'miercoles', 'jueves', 'viernes'];
+    const DAY_LABELS = ['LUN', 'MAR', 'MIE', 'JUE', 'VIE'];
+    const DISCIPLINE_ORDER = ['gym', 'plyo', 'run', 'swim'];
+
+    let plan = loadStorage(STORAGE_KEY_PLAN, DEFAULT_PLAN);
+    let logs = loadStorage(STORAGE_KEY_LOGS, {});
+    let prevLoads = loadStorage(STORAGE_KEY_PREV, {});
+    let currentDay = getTodayKey();
+    let timerInterval = null;
+    let timerSeconds = 90;
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : JSON.parse(JSON.stringify(fallback));
+      } catch (e) {
+        return JSON.parse(JSON.stringify(fallback));
+      }
+    }
+
+    function saveStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch (e) {
+        showToast("Error guardando en memoria local");
+      }
+    }
+
+    function getTodayKey() {
+      const idx = new Date().getDay(); // 0=Dom, 1=Lun ... 5=Vie, 6=Sab
+      const map = { 1: 'lunes', 2: 'martes', 3: 'miercoles', 4: 'jueves', 5: 'viernes' };
+      return map[idx] || 'lunes';
+    }
+
+    function renderDayBar() {
+      const bar = document.getElementById('dayBar');
+      bar.innerHTML = DAY_KEYS.map((key, idx) => {
+        const dayObj = plan[key];
+        const hasDone = dayObj && dayObj.items && dayObj.items.some(it => logs[it.id]?.done);
+        return `
+          <button class="day-btn ${key === currentDay ? 'active' : ''} ${hasDone ? 'has-done' : ''}" onclick="selectDay('${key}')">
+            <span>${DAY_LABELS[idx]}</span>
+            <span class="day-dot"></span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function selectDay(dayKey) {
+      currentDay = dayKey;
+      renderDayBar();
+      renderMain();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderMain() {
+      const main = document.getElementById('mainContent');
+      const day = plan[currentDay];
+      if (!day) return;
+
+      let html = `
+        <div class="day-header">
+          <div class="day-title">${day.name}</div>
+          <div class="day-subtitle">${day.subtitle}</div>
+        </div>
+      `;
+
+      DISCIPLINE_ORDER.forEach(discType => {
+        const groupItems = day.items.filter(item => item.type === discType);
+        if (groupItems.length === 0) return;
+
+        const meta = DISCIPLINE_META[discType] || { label: discType.toUpperCase(), icon: '' };
+        const countLabel = groupItems.length === 1 ? '1 BLOQUE' : `${groupItems.length} EJERCICIOS`;
+
+        html += `
+          <section class="discipline-section">
+            <div class="discipline-banner">
+              <div class="discipline-left">
+                <span class="discipline-icon">${meta.icon}</span>
+                <span class="discipline-name">${meta.label}</span>
+              </div>
+              <span class="discipline-meta">${countLabel}</span>
+            </div>
+        `;
+
+        groupItems.forEach(item => {
+          const entry = logs[item.id] || {};
+          const prev = prevLoads[item.id] || {};
+          const isDone = !!entry.done;
+
+          const valLoad = entry.load !== undefined ? entry.load : (prev.load || item.defaultLoad || '');
+          const valReps = entry.reps !== undefined ? entry.reps : (prev.reps || item.defaultReps || '');
+          const valDrop = entry.drop !== undefined ? entry.drop : (prev.drop || item.defaultDrop || '');
+
+          const prevText = prev.load
+            ? `${prev.load}${item.type === 'gym' ? ' kg' : ''} ${prev.reps ? '· ' + prev.reps : ''} ${prev.drop ? '(Drop: ' + prev.drop + ')' : ''}`
+            : `Base: ${item.defaultLoad}${item.type === 'gym' ? ' kg' : ''}`;
+
+          const loadLabel = item.type === 'gym' ? 'Carga Actual (kg)' : (item.type === 'run' ? 'Distancia / Vol' : (item.type === 'swim' ? 'Metros Totales' : 'Duración'));
+          const repLabel = item.type === 'gym' ? 'Series x Reps' : (item.type === 'run' ? 'Ritmo (/km)' : (item.type === 'swim' ? 'Ritmo (/100m)' : 'Estado'));
+          const svgThumb = VISUALS[item.visual] || VISUALS[item.type] || VISUALS.gym;
+
+          html += `
+            <article class="card ${item.priority ? 'priority' : ''} ${isDone ? 'completed' : ''}" id="card_${item.id}">
+              <div class="card-top">
+                <div class="ex-thumb" aria-hidden="true">${svgThumb}</div>
+                <div class="card-info">
+                  ${(item.priority || item.dropset) ? `
+                    <div class="tag-row">
+                      ${item.priority ? '<span class="tag priority-tag">PRIORIDAD</span>' : ''}
+                      ${item.dropset ? '<span class="tag dropset">DROP-SET</span>' : ''}
+                    </div>
+                  ` : ''}
+                  <div class="card-title">${item.title}</div>
+                  <div class="card-scheme">${item.scheme}</div>
+                </div>
+                <button class="check-btn" onclick="toggleDone('${item.id}')" aria-label="Completar">${isDone ? '✓' : '○'}</button>
+              </div>
+
+              <div class="prev-box">
+                <span class="prev-label">ANTERIOR</span>
+                <span class="prev-val">${prevText}</span>
+              </div>
+
+              <div class="inputs-grid">
+                <div class="input-group">
+                  <label>${loadLabel}</label>
+                  <div class="input-row">
+                    <input type="text" value="${valLoad}" onchange="updateField('${item.id}', 'load', this.value)" />
+                    ${item.type === 'gym' ? `<button class="btn-step" onclick="incrementLoad('${item.id}', 2.5)">+2.5</button>` : ''}
+                  </div>
+                </div>
+                <div class="input-group">
+                  <label>${repLabel}</label>
+                  <input type="text" value="${valReps}" onchange="updateField('${item.id}', 'reps', this.value)" />
+                </div>
+              </div>
+
+              ${item.dropset ? `
+                <div class="inputs-grid single" style="margin-top:8px;">
+                  <div class="input-group">
+                    <label>Descarga Drop-Set (kg)</label>
+                    <input type="text" value="${valDrop}" placeholder="Ej. 18 -> 12" onchange="updateField('${item.id}', 'drop', this.value)" />
+                  </div>
+                </div>
+              ` : ''}
+
+              ${item.notes ? `<div class="notes-text">${item.notes}</div>` : ''}
+            </article>
+          `;
+        });
+
+        html += `</section>`;
+      });
+
+      main.innerHTML = html;
+    }
+
+    function updateField(id, field, value) {
+      if (!logs[id]) logs[id] = {};
+      logs[id][field] = value;
+      saveStorage(STORAGE_KEY_LOGS, logs);
+    }
+
+    function incrementLoad(id, delta) {
+      const item = findItem(id);
+      const currentVal = logs[id]?.load !== undefined ? logs[id].load : (prevLoads[id]?.load || item?.defaultLoad || '0');
+      const num = parseFloat(String(currentVal).replace(',', '.'));
+      if (!isNaN(num)) {
+        const next = (num + delta).toFixed(num % 1 === 0 && delta % 1 === 0 ? 0 : 2).replace(/\.00$/, '');
+        updateField(id, 'load', next);
+        renderMain();
+      }
+    }
+
+    function toggleDone(id) {
+      if (!logs[id]) logs[id] = {};
+      logs[id].done = !logs[id].done;
+      saveStorage(STORAGE_KEY_LOGS, logs);
+      renderDayBar();
+      renderMain();
+    }
+
+    function findItem(id) {
+      for (const k of DAY_KEYS) {
+        const found = plan[k].items.find(it => it.id === id);
+        if (found) return found;
+      }
+      return null;
+    }
+
+    function saveSessionToHistory() {
+      const day = plan[currentDay];
+      if (!day) return;
+      let updatedCount = 0;
+      day.items.forEach(item => {
+        const entry = logs[item.id] || {};
+        const load = entry.load !== undefined ? entry.load : (prevLoads[item.id]?.load || item.defaultLoad);
+        const reps = entry.reps !== undefined ? entry.reps : (prevLoads[item.id]?.reps || item.defaultReps);
+        const drop = entry.drop !== undefined ? entry.drop : (prevLoads[item.id]?.drop || item.defaultDrop);
+        prevLoads[item.id] = { load, reps, drop, date: new Date().toLocaleDateString('es-UY') };
+        updatedCount++;
+      });
+      saveStorage(STORAGE_KEY_PREV, prevLoads);
+      renderMain();
+      showToast(`Guardado (${updatedCount} bloques)`);
+    }
+
+    function copyReportForGemini() {
+      const lines = [`REPORTE ALZA 2027 — ${new Date().toLocaleDateString('es-UY')}`, ''];
+      DAY_KEYS.forEach(k => {
+        const day = plan[k];
+        lines.push(`=== ${day.name.toUpperCase()} ===`);
+        day.items.forEach(it => {
+          const cur = logs[it.id] || {};
+          const prev = prevLoads[it.id] || {};
+          const load = cur.load || prev.load || it.defaultLoad || '-';
+          const reps = cur.reps || prev.reps || it.defaultReps || '-';
+          const drop = cur.drop || prev.drop || it.defaultDrop || '';
+          const status = cur.done ? '[HECHO]' : '[PEND]';
+          lines.push(`${status} ${it.title}: ${load}${it.type === 'gym' ? 'kg' : ''} | ${reps}${drop ? ' | Drop: ' + drop : ''}`);
+        });
+        lines.push('');
+      });
+
+      const text = lines.join('\n');
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast("Reporte copiado para Gemini"));
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast("Reporte copiado para Gemini");
+      }
+    }
+
+    /* Timer */
+    function formatTime(sec) {
+      const m = String(Math.floor(sec / 60)).padStart(2, '0');
+      const s = String(sec % 60).padStart(2, '0');
+      return `${m}:${s}`;
+    }
+
+    function startTimer(sec) {
+      stopTimer();
+      timerSeconds = sec;
+      document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+      timerInterval = setInterval(() => {
+        timerSeconds--;
+        if (timerSeconds <= 0) {
+          stopTimer();
+          document.getElementById('timerDisplay').textContent = "00:00";
+          showToast("Descanso terminado");
+          if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        } else {
+          document.getElementById('timerDisplay').textContent = formatTime(timerSeconds);
+        }
+      }, 1000);
+    }
+
+    function stopTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      timerInterval = null;
+    }
+
+    /* JSON Modal */
+    function openJsonModal() {
+      document.getElementById('jsonTextarea').value = '';
+      document.getElementById('jsonModal').classList.add('open');
+    }
+
+    function closeJsonModal() {
+      document.getElementById('jsonModal').classList.remove('open');
+    }
+
+    function exportBackupJson() {
+      const backup = { plan, prevLoads, logs };
+      const str = JSON.stringify(backup, null, 2);
+      document.getElementById('jsonTextarea').value = str;
+      if (navigator.clipboard) navigator.clipboard.writeText(str);
+      showToast("Respaldo JSON copiado");
+    }
+
+    function importPlanJson() {
+      const raw = document.getElementById('jsonTextarea').value.trim();
+      if (!raw) return;
+      try {
+        const parsed = JSON.parse(raw);
+        if (parsed.plan) {
+          plan = parsed.plan;
+          if (parsed.prevLoads) prevLoads = parsed.prevLoads;
+          if (parsed.logs) logs = parsed.logs;
+        } else if (parsed.lunes) {
+          plan = parsed;
+        } else {
+          throw new Error("Formato inválido");
+        }
+        saveStorage(STORAGE_KEY_PLAN, plan);
+        saveStorage(STORAGE_KEY_PREV, prevLoads);
+        saveStorage(STORAGE_KEY_LOGS, logs);
+        closeJsonModal();
+        renderDayBar();
+        renderMain();
+        showToast("Plan actualizado correctamente");
+      } catch (e) {
+        showToast("Error: JSON inválido");
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.style.display = 'block';
+      clearTimeout(t._to);
+      t._to = setTimeout(() => { t.style.display = 'none'; }, 2400);
+    }
+
+    // Init
+    renderDayBar();
+    renderMain();
+  </script>
+</body>
+</html>
