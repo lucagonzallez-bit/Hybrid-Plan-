@@ -29,7 +29,6 @@
         ctx.lineCap = 'round';
         ctx.lineJoin = 'round';
 
-        /* Trazo en alza ampliado centrando el símbolo en el lienzo */
         ctx.beginPath();
         ctx.moveTo(106, 368);
         ctx.lineTo(208, 266);
@@ -37,7 +36,6 @@
         ctx.lineTo(406, 184);
         ctx.stroke();
 
-        /* Punta de flecha superior derecha */
         ctx.beginPath();
         ctx.moveTo(312, 184);
         ctx.lineTo(406, 184);
@@ -182,7 +180,7 @@
 
     /* Discipline Section Divider */
     .discipline-section {
-      margin-bottom: 28px;
+      margin-bottom: 30px;
     }
 
     .discipline-banner {
@@ -192,7 +190,7 @@
       background: #ffffff;
       color: #000000;
       padding: 10px 12px;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
       border: 1px solid #ffffff;
     }
 
@@ -223,6 +221,36 @@
       font-family: 'JetBrains Mono', monospace;
       font-size: 10.5px;
       font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    /* Muscle Group Sub-Header inside Gym */
+    .muscle-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid #ffffff;
+      padding: 6px 2px;
+      margin: 18px 0 10px 0;
+    }
+
+    .muscle-header:first-of-type {
+      margin-top: 4px;
+    }
+
+    .muscle-title {
+      font-family: var(--font-main);
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #ffffff;
+    }
+
+    .muscle-count {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--text-muted);
       text-transform: uppercase;
     }
 
@@ -460,7 +488,7 @@
     .gym-save-btn {
       width: 100%;
       height: 46px;
-      margin-top: 4px;
+      margin-top: 8px;
       background: #ffffff;
       color: #000000;
       border: 1px solid #ffffff;
@@ -607,10 +635,10 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v6';
-    const STORAGE_KEY_SETS = 'alza_hybrid_sets_v5';
-    const STORAGE_KEY_PREV = 'alza_hybrid_prev_sets_v5';
-    const STORAGE_KEY_SESSIONS = 'alza_hybrid_sessions_v5';
+    const STORAGE_KEY_PLAN = 'alza_hybrid_plan_v7';
+    const STORAGE_KEY_SETS = 'alza_hybrid_sets_v7';
+    const STORAGE_KEY_PREV = 'alza_hybrid_prev_sets_v7';
+    const STORAGE_KEY_SESSIONS = 'alza_hybrid_sessions_v7';
 
     /* Esquemas visuales minimalistas en blanco y negro por ejercicio */
     const VISUALS = {
@@ -658,9 +686,11 @@
       lunes: {
         name: "Lunes",
         items: [
+          /* GRUPO 1: ESPALDA (Prioridad: Dominadas) */
           {
-            id: "lun_dom_prio",
+            id: "lun_esp_1",
             type: "gym",
+            muscle: "Espalda",
             visual: "pullup",
             priority: true,
             title: "Dominadas (Prioridad del Día)",
@@ -671,57 +701,46 @@
               { w: "0", r: "14" },
               { w: "0", r: "12" }
             ],
-            notes: "Ejercicio principal del lunes. Combina series con lastre (10 kg) y repeticiones estrictas buscando subir tu techo hacia las 40 seguidas."
+            notes: "Arranca en fresco con Dominadas. Combina series lastradas (10 kg) y estrictas buscando llegar a 40 seguidas."
           },
           {
-            id: "lun_inclinado",
+            id: "lun_esp_2",
             type: "gym",
-            visual: "incline",
-            title: "Press de Banca Inclinado con Mancuernas",
-            scheme: "4 series · 10 reps",
+            muscle: "Espalda",
+            visual: "barbellrow",
+            title: "Remo con Barra",
+            scheme: "4 series · 12 reps",
             sets: [
-              { w: "60", r: "10" },
-              { w: "60", r: "10" },
-              { w: "55", r: "10" },
-              { w: "55", r: "10" }
+              { w: "35", r: "12" },
+              { w: "35", r: "12" },
+              { w: "35", r: "12" },
+              { w: "35", r: "12" }
             ],
-            notes: "Base actual: 2 series con 60 kg y 2 series con 55 kg."
+            notes: "Base actual 35 kg. Torso inclinado firme y tracción hacia el ombligo."
           },
           {
-            id: "lun_aperturas",
+            id: "lun_esp_3",
             type: "gym",
-            visual: "fly",
-            title: "Aperturas con Polea",
-            scheme: "4 series · 10 reps + Drop-Set",
+            muscle: "Espalda",
+            visual: "pulldown",
+            title: "Jalón al Pecho con Polea Alta, Agarre Ancho",
+            scheme: "4 series · 12 reps + Drop-Set",
             sets: [
-              { w: "30", r: "10" },
-              { w: "30", r: "10" },
-              { w: "25", r: "10" },
-              { w: "25", r: "10" }
+              { w: "40", r: "12" },
+              { w: "40", r: "12" },
+              { w: "40", r: "12" },
+              { w: "40", r: "12" }
             ],
             drops: [
-              { w: "20", r: "8" },
-              { w: "15", r: "10" }
+              { w: "30", r: "10" },
+              { w: "20", r: "12" }
             ],
-            notes: "Base actual 30 kg / 25 kg. Al terminar la serie 4 baja placas directo en Drop 1 y Drop 2."
+            notes: "Base actual 40 kg. Dos descargas rápidas al terminar la serie 4."
           },
           {
-            id: "lun_smith",
+            id: "lun_esp_4",
             type: "gym",
-            visual: "squat",
-            title: "Sentadilla con Máquina Smith",
-            scheme: "4 series · 10 reps",
-            sets: [
-              { w: "100", r: "10" },
-              { w: "100.75", r: "10" },
-              { w: "100", r: "10" },
-              { w: "100", r: "10" }
-            ],
-            notes: "Base actual 100 kg. Primer estímulo semanal de pierna."
-          },
-          {
-            id: "lun_remo_baja",
-            type: "gym",
+            muscle: "Espalda",
             visual: "row",
             title: "Remo con Polea Baja, Sentado, Agarre Ancho",
             scheme: "4 series · 12 reps + Drop-Set",
@@ -735,54 +754,112 @@
               { w: "18", r: "10" },
               { w: "12", r: "12" }
             ],
-            notes: "Base actual 24 kg. Espalda recta y drop-set doble tras la cuarta serie."
+            notes: "Base actual 24 kg. Drop-set doble tras la cuarta serie."
           },
+
+          /* GRUPO 2: PECHO */
           {
-            id: "lun_elev_lat",
+            id: "lun_pec_1",
             type: "gym",
-            visual: "lateral",
-            title: "Elevación Lateral con Mancuernas",
+            muscle: "Pecho",
+            visual: "incline",
+            title: "Press de Banca Inclinado con Mancuernas",
             scheme: "4 series · 10 reps",
             sets: [
-              { w: "25", r: "10" },
-              { w: "25", r: "10" },
+              { w: "60", r: "10" },
+              { w: "60", r: "10" },
+              { w: "55", r: "10" },
+              { w: "55", r: "10" }
+            ],
+            notes: "Base actual: 2 series de 60 kg y 2 series de 55 kg."
+          },
+          {
+            id: "lun_pec_2",
+            type: "gym",
+            muscle: "Pecho",
+            visual: "fly",
+            title: "Aperturas con Polea",
+            scheme: "4 series · 10 reps + Drop-Set",
+            sets: [
+              { w: "30", r: "10" },
+              { w: "30", r: "10" },
               { w: "25", r: "10" },
               { w: "25", r: "10" }
             ],
-            notes: "Base actual 25 kg. Controla la bajada sin balancear el torso."
-          },
-          {
-            id: "lun_curl_inc",
-            type: "gym",
-            visual: "biceps",
-            title: "Curl de Bíceps Inclinado con Mancuernas",
-            scheme: "4 series · 12 reps",
-            sets: [
-              { w: "25", r: "12" },
-              { w: "25", r: "12" },
-              { w: "25", r: "12" },
-              { w: "25", r: "12" }
+            drops: [
+              { w: "20", r: "8" },
+              { w: "15", r: "10" }
             ],
-            notes: "Base actual 25 kg. Codos apuntando al suelo."
+            notes: "Base actual 30 kg / 25 kg. Baja placas directo en Drop 1 y Drop 2."
           },
           {
-            id: "lun_triceps_alta",
+            id: "lun_pec_3",
             type: "gym",
-            visual: "triceps",
-            title: "Extensión de Tríceps con Polea Alta",
-            scheme: "4 series · 12 reps + Drop-Set",
+            muscle: "Pecho",
+            visual: "fly",
+            title: "Pack Deck",
+            scheme: "4 series · 10 reps",
             sets: [
-              { w: "10", r: "12" },
-              { w: "10", r: "12" },
-              { w: "10", r: "12" },
-              { w: "10", r: "12" }
+              { w: "45", r: "10" },
+              { w: "45", r: "10" },
+              { w: "45", r: "10" },
+              { w: "45", r: "10" }
+            ],
+            notes: "Base actual 45 kg. Aprieta 1 segundo al juntar al frente."
+          },
+
+          /* GRUPO 3: PIERNAS */
+          {
+            id: "lun_pie_1",
+            type: "gym",
+            muscle: "Piernas",
+            visual: "squat",
+            title: "Sentadilla con Máquina Smith",
+            scheme: "4 series · 10 reps",
+            sets: [
+              { w: "100", r: "10" },
+              { w: "100.75", r: "10" },
+              { w: "100", r: "10" },
+              { w: "100", r: "10" }
+            ],
+            notes: "Base actual 100 kg / 100,75 kg."
+          },
+          {
+            id: "lun_pie_2",
+            type: "gym",
+            muscle: "Piernas",
+            visual: "legpress",
+            title: "Prensa de Piernas",
+            scheme: "4 series · 10 reps",
+            sets: [
+              { w: "60", r: "10" },
+              { w: "60", r: "10" },
+              { w: "60", r: "10" },
+              { w: "60", r: "10" }
+            ],
+            notes: "Base actual 60 kg. Controla la bajada sin despegar cadera."
+          },
+          {
+            id: "lun_pie_3",
+            type: "gym",
+            muscle: "Piernas",
+            visual: "legext",
+            title: "Extensión de Piernas",
+            scheme: "4 series · 10 reps + Drop-Set",
+            sets: [
+              { w: "60", r: "10" },
+              { w: "60", r: "10" },
+              { w: "60", r: "10" },
+              { w: "60", r: "10" }
             ],
             drops: [
-              { w: "7.5", r: "10" },
-              { w: "5", r: "12" }
+              { w: "45", r: "10" },
+              { w: "30", r: "12" }
             ],
-            notes: "Base actual 10 kg. Encadena dos descargas rápidas al finalizar."
+            notes: "Base actual 60 kg. Cierra el bloque de piernas con drop-set."
           },
+
+          /* NATACIÓN 1 */
           {
             id: "lun_nat1",
             type: "swim",
@@ -817,9 +894,11 @@
       miercoles: {
         name: "Miércoles",
         items: [
+          /* GRUPO 1: PIERNAS (Prioridad: Peso Muerto) */
           {
-            id: "mie_pm_prio",
+            id: "mie_pie_1",
             type: "gym",
+            muscle: "Piernas",
             visual: "deadlift",
             priority: true,
             title: "Peso Muerto Convencional con Barra (Prioridad del Día)",
@@ -830,57 +909,27 @@
               { w: "75", r: "5" },
               { w: "75", r: "5" }
             ],
-            notes: "Prioridad del miércoles rumbo a 180 kg. Barra pegada a las tibias, espalda recta y empuje fuerte de piernas desde el suelo."
+            notes: "Arranca en fresco con Peso Muerto rumbo a 180 kg. Barra pegada a las tibias, espalda recta y empuje fuerte desde el suelo."
           },
           {
-            id: "mie_arnold",
+            id: "mie_pie_2",
             type: "gym",
-            visual: "shoulder",
-            title: "Press Arnold con Mancuernas",
-            scheme: "4 series · 10 reps",
+            muscle: "Piernas",
+            visual: "deadlift",
+            title: "Peso Muerto Rumano con Mancuernas",
+            scheme: "4 series · 12 reps",
             sets: [
-              { w: "50", r: "10" },
-              { w: "50", r: "10" },
-              { w: "50", r: "10" },
-              { w: "50", r: "10" }
+              { w: "55.25", r: "12" },
+              { w: "55.25", r: "12" },
+              { w: "55.25", r: "12" },
+              { w: "55.25", r: "12" }
             ],
-            notes: "Base actual 50 kg. Controla la rotación de muñecas sin arquear la espalda baja."
+            notes: "Base actual 55,25 kg. Bisagra de cadera controlada."
           },
           {
-            id: "mie_jalon",
+            id: "mie_pie_3",
             type: "gym",
-            visual: "pulldown",
-            title: "Jalón al Pecho con Polea Alta, Agarre Ancho",
-            scheme: "4 series · 12 reps + Drop-Set",
-            sets: [
-              { w: "40", r: "12" },
-              { w: "40", r: "12" },
-              { w: "40", r: "12" },
-              { w: "40", r: "12" }
-            ],
-            drops: [
-              { w: "30", r: "10" },
-              { w: "20", r: "12" }
-            ],
-            notes: "Base actual 40 kg. Dos descargas rápidas al finalizar la serie 4."
-          },
-          {
-            id: "mie_prensa",
-            type: "gym",
-            visual: "legpress",
-            title: "Prensa de Piernas",
-            scheme: "4 series · 10 reps",
-            sets: [
-              { w: "60", r: "10" },
-              { w: "60", r: "10" },
-              { w: "60", r: "10" },
-              { w: "60", r: "10" }
-            ],
-            notes: "Base actual 60 kg. Baja controlado sin despegar la cadera del respaldo."
-          },
-          {
-            id: "mie_flex_sentado",
-            type: "gym",
+            muscle: "Piernas",
             visual: "legcurl",
             title: "Flexión de Piernas a Una Pierna, Sentado",
             scheme: "4 series · 12 reps",
@@ -890,25 +939,95 @@
               { w: "30", r: "12" },
               { w: "30", r: "12" }
             ],
-            notes: "Base actual 30 kg. Trabajo unilateral de isquios."
+            notes: "Base actual 30 kg."
           },
           {
-            id: "mie_pecdeck",
+            id: "mie_pie_4",
             type: "gym",
-            visual: "fly",
-            title: "Pec Deck (Mariposa)",
+            muscle: "Piernas",
+            visual: "legcurl",
+            title: "Flexión de Piernas a Una Pierna, Tumbado",
+            scheme: "4 series · 12 reps",
+            sets: [
+              { w: "30", r: "12" },
+              { w: "30", r: "12" },
+              { w: "30", r: "12" },
+              { w: "30", r: "12" }
+            ],
+            notes: "Base actual 30 kg. Cierra frecuencia 2 de pierna."
+          },
+
+          /* GRUPO 2: HOMBROS */
+          {
+            id: "mie_hom_1",
+            type: "gym",
+            muscle: "Hombros",
+            visual: "shoulder",
+            title: "Press Arnold",
             scheme: "4 series · 10 reps",
             sets: [
-              { w: "45", r: "10" },
-              { w: "45", r: "10" },
-              { w: "45", r: "10" },
-              { w: "45", r: "10" }
+              { w: "50", r: "10" },
+              { w: "50", r: "10" },
+              { w: "50", r: "10" },
+              { w: "50", r: "10" }
             ],
-            notes: "Base actual 45 kg. Segundo estímulo semanal de pecho."
+            notes: "Base actual 50 kg."
           },
           {
-            id: "mie_predicador",
+            id: "mie_hom_2",
             type: "gym",
+            muscle: "Hombros",
+            visual: "lateral",
+            title: "Elevación Lateral con Mancuernas",
+            scheme: "4 series · 10 reps",
+            sets: [
+              { w: "25", r: "10" },
+              { w: "25", r: "10" },
+              { w: "25", r: "10" },
+              { w: "25", r: "10" }
+            ],
+            notes: "Base actual 25 kg."
+          },
+          {
+            id: "mie_hom_3",
+            type: "gym",
+            muscle: "Hombros",
+            visual: "lateral",
+            title: "Elevación Frontal a Una Mano con Polea Baja, Tipo Martillo",
+            scheme: "4 series · 12 reps + Drop-Set",
+            sets: [
+              { w: "6", r: "12" },
+              { w: "6", r: "12" },
+              { w: "6", r: "12" },
+              { w: "6", r: "12" }
+            ],
+            drops: [
+              { w: "4", r: "10" },
+              { w: "2", r: "12" }
+            ],
+            notes: "Base actual 6 kg."
+          },
+
+          /* GRUPO 3: BÍCEPS */
+          {
+            id: "mie_bic_1",
+            type: "gym",
+            muscle: "Bíceps",
+            visual: "biceps",
+            title: "Curl de Bíceps Inclinado con Mancuernas",
+            scheme: "4 series · 12 reps",
+            sets: [
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" }
+            ],
+            notes: "Base actual 25 kg."
+          },
+          {
+            id: "mie_bic_2",
+            type: "gym",
+            muscle: "Bíceps",
             visual: "biceps",
             title: "Curl Predicador con Barra EZ",
             scheme: "4 series · 12 reps",
@@ -918,13 +1037,50 @@
               { w: "25", r: "12" },
               { w: "25", r: "12" }
             ],
-            notes: "Base actual 25 kg. Recorrido completo apoyando bien los brazos."
+            notes: "Base actual 25 kg."
           },
           {
-            id: "mie_triceps_baja",
+            id: "mie_bic_3",
             type: "gym",
+            muscle: "Bíceps",
+            visual: "biceps",
+            title: "Curl de Bíceps con Mancuernas, Tipo Martillo",
+            scheme: "4 series · 12 reps",
+            sets: [
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" }
+            ],
+            notes: "Base actual 10 kg."
+          },
+          {
+            id: "mie_bic_4",
+            type: "gym",
+            muscle: "Bíceps",
+            visual: "biceps",
+            title: "Curl en Polea Baja",
+            scheme: "4 series · 12 reps + Drop-Set",
+            sets: [
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" }
+            ],
+            drops: [
+              { w: "18", r: "10" },
+              { w: "12", r: "12" }
+            ],
+            notes: "Base actual 25 kg. Drop-set al finalizar."
+          },
+
+          /* GRUPO 4: TRÍCEPS */
+          {
+            id: "mie_tri_1",
+            type: "gym",
+            muscle: "Tríceps",
             visual: "triceps",
-            title: "Extensión de Tríceps Polea Baja, de Pie, Martillo",
+            title: "Extensión de Tríceps con Polea Alta",
             scheme: "4 series · 12 reps + Drop-Set",
             sets: [
               { w: "10", r: "12" },
@@ -936,8 +1092,29 @@
               { w: "7.5", r: "10" },
               { w: "5", r: "12" }
             ],
-            notes: "Base actual 10 kg. Drop-set doble al final."
+            notes: "Base actual 10 kg."
           },
+          {
+            id: "mie_tri_2",
+            type: "gym",
+            muscle: "Tríceps",
+            visual: "triceps",
+            title: "Extensión de Tríceps con Polea Baja, de Pie, Tipo Martillo",
+            scheme: "4 series · 12 reps + Drop-Set",
+            sets: [
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" }
+            ],
+            drops: [
+              { w: "7.5", r: "10" },
+              { w: "5", r: "12" }
+            ],
+            notes: "Base actual 10 kg."
+          },
+
+          /* NATACIÓN 2 */
           {
             id: "mie_nat2",
             type: "swim",
@@ -972,9 +1149,11 @@
       viernes: {
         name: "Viernes",
         items: [
+          /* GRUPO 1: PECHO (Prioridad: Press Banca) */
           {
-            id: "vie_banca_prio",
+            id: "vie_pec_1",
             type: "gym",
+            muscle: "Pecho",
             visual: "bench",
             priority: true,
             title: "Press Banca Plano con Barra (Prioridad del Día)",
@@ -985,11 +1164,78 @@
               { w: "87.5", r: "4" },
               { w: "85", r: "5" }
             ],
-            notes: "Prioridad del viernes rumbo a los 100 kg. Pausa firme en el pecho y subida explosiva."
+            notes: "Arranca en fresco con Press Banca rumbo a 100 kg. Pausa controlada en el pecho y empuje explosivo."
           },
           {
-            id: "vie_remo_barra",
+            id: "vie_pec_2",
             type: "gym",
+            muscle: "Pecho",
+            visual: "incline",
+            title: "Press de Banca Inclinado con Mancuernas",
+            scheme: "4 series · 10 reps",
+            sets: [
+              { w: "60", r: "10" },
+              { w: "60", r: "10" },
+              { w: "55", r: "10" },
+              { w: "55", r: "10" }
+            ],
+            notes: "Base actual 60 kg / 55 kg."
+          },
+          {
+            id: "vie_pec_3",
+            type: "gym",
+            muscle: "Pecho",
+            visual: "fly",
+            title: "Aperturas con Polea",
+            scheme: "4 series · 10 reps + Drop-Set",
+            sets: [
+              { w: "30", r: "10" },
+              { w: "30", r: "10" },
+              { w: "25", r: "10" },
+              { w: "25", r: "10" }
+            ],
+            drops: [
+              { w: "20", r: "8" },
+              { w: "15", r: "10" }
+            ],
+            notes: "Base actual 30 kg / 25 kg."
+          },
+          {
+            id: "vie_pec_4",
+            type: "gym",
+            muscle: "Pecho",
+            visual: "fly",
+            title: "Pack Deck",
+            scheme: "4 series · 10 reps",
+            sets: [
+              { w: "45", r: "10" },
+              { w: "45", r: "10" },
+              { w: "45", r: "10" },
+              { w: "45", r: "10" }
+            ],
+            notes: "Base actual 45 kg. Cierra frecuencia 2 de pecho."
+          },
+
+          /* GRUPO 2: ESPALDA */
+          {
+            id: "vie_esp_1",
+            type: "gym",
+            muscle: "Espalda",
+            visual: "pullup",
+            title: "Dominadas",
+            scheme: "4 series · Volumen estricto",
+            sets: [
+              { w: "0", r: "15" },
+              { w: "0", r: "14" },
+              { w: "0", r: "13" },
+              { w: "0", r: "12" }
+            ],
+            notes: "Acumulación limpia sin lastre rumbo a las 40 seguidas."
+          },
+          {
+            id: "vie_esp_2",
+            type: "gym",
+            muscle: "Espalda",
             visual: "barbellrow",
             title: "Remo con Barra",
             scheme: "4 series · 12 reps",
@@ -999,59 +1245,84 @@
               { w: "35", r: "12" },
               { w: "35", r: "12" }
             ],
-            notes: "Base actual 35 kg. Cierra frecuencia 2 de tracción horizontal."
+            notes: "Base actual 35 kg."
           },
           {
-            id: "vie_rumano",
+            id: "vie_esp_3",
             type: "gym",
-            visual: "deadlift",
-            title: "Peso Muerto Rumano con Mancuernas",
-            scheme: "4 series · 12 reps",
+            muscle: "Espalda",
+            visual: "pulldown",
+            title: "Jalón al Pecho con Polea Alta, Agarre Ancho",
+            scheme: "4 series · 12 reps + Drop-Set",
             sets: [
-              { w: "55.25", r: "12" },
-              { w: "55.25", r: "12" },
-              { w: "55.25", r: "12" },
-              { w: "55.25", r: "12" }
-            ],
-            notes: "Base actual 55,25 kg. Bisagra de cadera controlada."
-          },
-          {
-            id: "vie_ext_piernas",
-            type: "gym",
-            visual: "legext",
-            title: "Extensión de Piernas",
-            scheme: "4 series · 10 reps + Drop-Set",
-            sets: [
-              { w: "60", r: "10" },
-              { w: "60", r: "10" },
-              { w: "60", r: "10" },
-              { w: "60", r: "10" }
+              { w: "40", r: "12" },
+              { w: "40", r: "12" },
+              { w: "40", r: "12" },
+              { w: "40", r: "12" }
             ],
             drops: [
-              { w: "45", r: "10" },
-              { w: "30", r: "12" }
+              { w: "30", r: "10" },
+              { w: "20", r: "12" }
             ],
-            notes: "Base actual 60 kg. Drop-set doble tras la cuarta serie."
+            notes: "Base actual 40 kg."
           },
           {
-            id: "vie_flex_tumbado",
+            id: "vie_esp_4",
             type: "gym",
-            visual: "legcurl",
-            title: "Flexión de Piernas a Una Pierna, Tumbado",
-            scheme: "4 series · 12 reps",
+            muscle: "Espalda",
+            visual: "row",
+            title: "Remo con Polea Baja, Sentado, Agarre Ancho",
+            scheme: "4 series · 12 reps + Drop-Set",
             sets: [
-              { w: "30", r: "12" },
-              { w: "30", r: "12" },
-              { w: "30", r: "12" },
-              { w: "30", r: "12" }
+              { w: "24", r: "12" },
+              { w: "24", r: "12" },
+              { w: "24", r: "12" },
+              { w: "24", r: "12" }
             ],
-            notes: "Base actual 30 kg. Cierra frecuencia 2 de femoral."
+            drops: [
+              { w: "18", r: "10" },
+              { w: "12", r: "12" }
+            ],
+            notes: "Base actual 24 kg. Cierra frecuencia 2 de espalda."
+          },
+
+          /* GRUPO 3: HOMBROS */
+          {
+            id: "vie_hom_1",
+            type: "gym",
+            muscle: "Hombros",
+            visual: "shoulder",
+            title: "Press Arnold",
+            scheme: "4 series · 10 reps",
+            sets: [
+              { w: "50", r: "10" },
+              { w: "50", r: "10" },
+              { w: "50", r: "10" },
+              { w: "50", r: "10" }
+            ],
+            notes: "Base actual 50 kg."
           },
           {
-            id: "vie_elev_front",
+            id: "vie_hom_2",
             type: "gym",
+            muscle: "Hombros",
             visual: "lateral",
-            title: "Elevación Frontal a Una Mano Polea Baja, Martillo",
+            title: "Elevación Lateral con Mancuernas",
+            scheme: "4 series · 10 reps",
+            sets: [
+              { w: "25", r: "10" },
+              { w: "25", r: "10" },
+              { w: "25", r: "10" },
+              { w: "25", r: "10" }
+            ],
+            notes: "Base actual 25 kg."
+          },
+          {
+            id: "vie_hom_3",
+            type: "gym",
+            muscle: "Hombros",
+            visual: "lateral",
+            title: "Elevación Frontal a Una Mano con Polea Baja, Tipo Martillo",
             scheme: "4 series · 12 reps + Drop-Set",
             sets: [
               { w: "6", r: "12" },
@@ -1063,13 +1334,46 @@
               { w: "4", r: "10" },
               { w: "2", r: "12" }
             ],
-            notes: "Base actual 6 kg. Cierra frecuencia 2 de hombro."
+            notes: "Base actual 6 kg. Cierra frecuencia 2 de hombros."
+          },
+
+          /* GRUPO 4: BÍCEPS */
+          {
+            id: "vie_bic_1",
+            type: "gym",
+            muscle: "Bíceps",
+            visual: "biceps",
+            title: "Curl de Bíceps Inclinado con Mancuernas",
+            scheme: "4 series · 12 reps",
+            sets: [
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" }
+            ],
+            notes: "Base actual 25 kg."
           },
           {
-            id: "vie_curl_martillo",
+            id: "vie_bic_2",
             type: "gym",
+            muscle: "Bíceps",
             visual: "biceps",
-            title: "Curl de Bíceps Mancuernas, Tipo Martillo",
+            title: "Curl Predicador con Barra EZ",
+            scheme: "4 series · 12 reps",
+            sets: [
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" },
+              { w: "25", r: "12" }
+            ],
+            notes: "Base actual 25 kg."
+          },
+          {
+            id: "vie_bic_3",
+            type: "gym",
+            muscle: "Bíceps",
+            visual: "biceps",
+            title: "Curl de Bíceps con Mancuernas, Tipo Martillo",
             scheme: "4 series · 12 reps",
             sets: [
               { w: "10", r: "12" },
@@ -1077,11 +1381,12 @@
               { w: "10", r: "12" },
               { w: "10", r: "12" }
             ],
-            notes: "Base actual 10 kg por mancuerna."
+            notes: "Base actual 10 kg."
           },
           {
-            id: "vie_curl_polea",
+            id: "vie_bic_4",
             type: "gym",
+            muscle: "Bíceps",
             visual: "biceps",
             title: "Curl en Polea Baja",
             scheme: "4 series · 12 reps + Drop-Set",
@@ -1095,8 +1400,50 @@
               { w: "18", r: "10" },
               { w: "12", r: "12" }
             ],
-            notes: "Base actual 25 kg. Drop-set final para cerrar frecuencia 2 de bíceps."
+            notes: "Base actual 25 kg. Cierra frecuencia 2 de bíceps."
           },
+
+          /* GRUPO 5: TRÍCEPS */
+          {
+            id: "vie_tri_1",
+            type: "gym",
+            muscle: "Tríceps",
+            visual: "triceps",
+            title: "Extensión de Tríceps con Polea Alta",
+            scheme: "4 series · 12 reps + Drop-Set",
+            sets: [
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" }
+            ],
+            drops: [
+              { w: "7.5", r: "10" },
+              { w: "5", r: "12" }
+            ],
+            notes: "Base actual 10 kg."
+          },
+          {
+            id: "vie_tri_2",
+            type: "gym",
+            muscle: "Tríceps",
+            visual: "triceps",
+            title: "Extensión de Tríceps con Polea Baja, de Pie, Tipo Martillo",
+            scheme: "4 series · 12 reps + Drop-Set",
+            sets: [
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" },
+              { w: "10", r: "12" }
+            ],
+            drops: [
+              { w: "7.5", r: "10" },
+              { w: "5", r: "12" }
+            ],
+            notes: "Base actual 10 kg. Cierra frecuencia 2 de tríceps."
+          },
+
+          /* RUNNING 3 */
           {
             id: "vie_run3",
             type: "run",
@@ -1105,6 +1452,8 @@
             scheme: "14 a 18 km · Ritmo cómodo (4:50-5:15/km)",
             notes: "Ritmo en el que puedas hablar sin agitarte para construir resistencia de maratón."
           },
+
+          /* NATACIÓN 3 */
           {
             id: "vie_nat3",
             type: "swim",
@@ -1236,7 +1585,21 @@
             </div>
         `;
 
+        let lastMuscle = null;
+
         groupItems.forEach(item => {
+          /* Separador por grupo muscular dentro de Gimnasio */
+          if (discType === 'gym' && item.muscle && item.muscle !== lastMuscle) {
+            lastMuscle = item.muscle;
+            const muscleCount = groupItems.filter(it => it.muscle === item.muscle).length;
+            html += `
+              <div class="muscle-header">
+                <span class="muscle-title">${item.muscle}</span>
+                <span class="muscle-count">${muscleCount} ${muscleCount === 1 ? 'ejercicio' : 'ejercicios'}</span>
+              </div>
+            `;
+          }
+
           const svgThumb = VISUALS[item.visual] || VISUALS[item.type] || VISUALS.gym;
           const hasDrops = item.drops && item.drops.length > 0;
           const isTimerRunning = activeTimerId === item.id;
@@ -1430,7 +1793,7 @@
           const st = getExerciseState(it);
           const sTxt = st.sets.map((s, i) => `S${i+1}: ${s.w}kg×${s.r}`).join(' | ');
           const dTxt = st.drops.length ? ` || Drop: ${st.drops.map(d => `${d.w}kg×${d.r}`).join(' -> ')}` : '';
-          lines.push(`- ${it.title}: ${sTxt}${dTxt}`);
+          lines.push(`[${it.muscle}] ${it.title}: ${sTxt}${dTxt}`);
         });
         lines.push('');
       });
